@@ -90,6 +90,13 @@ func sprite(x, y, k int, rows []string, p []int) {
 	}
 }
 func scene() {
+	scroll := g.Distance * 6
+	moving := g.Walk < approach && g.Tick == 0 && g.Rest == 0 && !g.Won
+	mx := 420
+	if moving {
+		mx += (approach - g.Walk) * 13
+	}
+
 	sky := [][4]int{{0x754685, 0xd46687, 0xff9276, 0xffcb82}, {0x422e77, 0x8252bb, 0xdd88d9, 0xffbcac}, {0x254375, 0x447abe, 0x77d4e4, 0xc3faf3}, {0x522448, 0x932e52, 0xe75047, 0xffa53c}, {0x211c47, 0x433470, 0x735196, 0xb55787}}[g.Stage]
 	for i, c := range sky {
 		box(0, 40+i*26, 800, 26, c)
@@ -103,11 +110,12 @@ func scene() {
 	}
 	for i := 0; i < 200; i++ {
 		x := i * 4
+		i := i + scroll / 12
 		h := int(8 + 5*math.Sin(float64(i)*.13) + 3*math.Cos(float64(i)*.25))
 		box(x, 144-h*4, 4, h*4, 0x5b4069)
 	}
 	for i := 0; i < 34; i++ {
-		x := i * 143 % 810
+		x := (i*143+848-scroll/2%848)%848 - 24
 		h := 6 + i*7%16
 		for j := 0; j < h; j++ {
 			w := (j/3 + 1) * 3
@@ -117,33 +125,54 @@ func scene() {
 	box(0, 140, 800, 20, 0x25203b)
 	box(0, 140, 800, 4, 0xd88b63)
 	for i := 0; i < 65; i++ {
-		box(i*113%800, 144+i%3*3, 7, 3, 0x65415d)
+		box((i*113+810-scroll%810)%810-8, 144+i%3*3, 7, 3, 0x65415d)
 	}
 	x := 325
+	bob := 0
+	stride := 0
+	if moving {
+		if g.Distance <= approach {
+			x -= 7 * (approach - g.Walk)
+		}
+		stride = []int{0, 4, 8, 4, 0, -4, -8, -4}[g.Walk%8]
+		bob = []int{3, 1, 0, 1}[g.Walk%4]
+	}
 	if g.Tick%8 == 4 {
 		x += 24
 	}
 	box(x-6, 137, 62, 5, dark)
-	sprite(x, 80, 4, []string{"..44444....", "..4..44....", "....22222..", "...2333332.", "...23222222", "...2100100.", "...2222222.", "..4422222..", ".444112211.", "44421255112", "44.2122221.", "4...155551.", "...221..22.", "...11...11.", "..111..1111"}, []int{dark, 0x454576, 0x9caeda, white, 0xe53852, gold})
-	for i := 0; i < 10; i++ {
-		box(x+40+i*3, 114-i*3, 6, 7, white)
+	sprite(x, 80-bob, 4, []string{"..44444....", "..4..44....", "....22222..", "...2333332.", "...23222222", "...2100100.", "...2222222.", "..4422222..", ".444112211.", "44421255112", "44.2122221.", "4...155551."}, []int{dark, 0x454576, 0x9caeda, white, 0xe53852, gold})
+	for _, side := range []int{-1, 1} {
+		foot := x + 21 + side*(7+stride)
+		lift := 0
+		if moving && side*stride < 0 {
+			lift = 4
+		}
+		box(foot, 128-bob, 8, 12+bob-lift, 0x454576)
+		box(foot, 128-bob, 8, 4, 0x9caeda)
+		box(foot-1, 136-lift, 13, 4, 0x454576)
 	}
-	box(x+39, 109, 14, 4, gold)
+	for i := 0; i < 10; i++ {
+		box(x+40+i*3, 114-bob-i*3, 6, 7, white)
+	}
+	box(x+39, 109-bob, 14, 4, gold)
 	k := 4
 	if boss() {
 		k = 7
 	}
 	y := 140 - k*10
-	if g.Tick%8 < 3 {
+	if moving {
+		y -= []int{0, 6, 10, 12, 10, 6}[g.Walk%6]
+	} else if g.Tick%8 < 3 {
 		y -= 3
 	}
 	if !g.Won {
 		c := []int{0x42dfab, 0xe9a9ff, 0x66ccff, 0xff773f, 0xea446c}[g.Stage]
-		sprite(442, y, k, []string{"..1......1..", "..11....11..", "..12222221..", ".1233222221.", "122222222221", "120022200221", "123322233221", "122222222221", ".1122222211.", "..11111111.."}, []int{dark, 0x472953, c, white})
+		sprite(mx, y, k, []string{"..1......1..", "..11....11..", "..12222221..", ".1233222221.", "122222222221", "120022200221", "123322233221", "122222222221", ".1122222211.", "..11111111.."}, []int{dark, 0x472953, c, white})
 		if boss() {
-			box(450, y-6, 66, 8, gold)
+			box(mx+8, y-6, 66, 8, gold)
 			for i := 0; i < 3; i++ {
-				box(450+i*28, y-15, 10, 10, gold)
+				box(mx+8+i*28, y-15, 10, 10, gold)
 			}
 		}
 	}

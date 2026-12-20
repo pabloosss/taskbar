@@ -50,3 +50,24 @@ func TestCampaign(t *testing.T) {
 		t.Fatal(g)
 	}
 }
+func TestMarch(t *testing.T) {
+	reset()
+	for i := 0; i < approach; i++ {
+		step()
+		if g.Tick != 0 || g.Enemy != enemyHP() || g.HP != health() {
+			t.Fatal(g)
+		}
+	}
+	for i := 0; i < 4; i++ {
+		step()
+	}
+	if g.Enemy >= enemyHP() {
+		t.Fatal(g)
+	}
+	for i := 0; i < 100 && g.Kills == 0; i++ {
+		step()
+	}
+	if g.Walk != 0 || g.Kills != 1 {
+		t.Fatal(g)
+	}
+}

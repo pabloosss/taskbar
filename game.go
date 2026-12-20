@@ -11,7 +11,10 @@ var stages = []string{"Złoty Las", "Wrzosowiska", "Mroźna Grań", "Popielisko"
 var monsters = []string{"Galaretka", "Duch", "Lodowy żel", "Żarłacz", "Strażnik bramy", "Król Cieni"}
 var gear = []string{"Miecz", "Pancerz", "Amulet"}
 
+const approach = 30
+
 type Game struct {
+	Walk, Distance                                int
 	Stage, Kills, HP, Enemy, Gold, XP, Tick, Rest int
 	Equipped, Bag, Forge                          [3]int
 	Won, Paused                                   bool
@@ -58,9 +61,15 @@ func step() {
 	if g.Rest > 0 {
 		g.Rest--
 		if g.Rest == 0 {
+			g.Walk = 0
 			g.HP = health()
 			g.Enemy = enemyHP()
 		}
+		return
+	}
+	if g.Walk < approach && g.Tick == 0 {
+		g.Walk++
+		g.Distance++
 		return
 	}
 	g.Tick++
@@ -87,6 +96,7 @@ func step() {
 				g.Stage++
 				g.Kills = 0
 			}
+			g.Walk = 0
 			g.HP = health()
 			g.Enemy = enemyHP()
 			g.Tick = 0
