@@ -8,220 +8,204 @@ import (
 	"golang.org/x/image/math/fixed"
 	"image"
 	"image/color"
-	"image/draw"
-	"math"
 )
-
-var img = image.NewRGBA(image.Rect(0, 0, 800, 480))
-var face = func() font.Face {
-	f, _ := opentype.Parse(gobold.TTF)
-	a, _ := opentype.NewFace(f, &opentype.FaceOptions{Size: 14, DPI: 72, Hinting: font.HintingFull})
-	return a
-}()
 
 const (
-	white = 0xfff5dc
-	gold  = 0xffcc67
-	mint  = 0x70edcb
-	dark  = 0x131426
-	grey  = 0xb3b6d6
+	width    = 960
+	compact  = 244
+	expanded = 640
+	white    = 0xf5f2e7
+	gold     = 0xffd06a
+	mint     = 0x70edc4
+	dark     = 0x0d1021
+	grey     = 0xadb9d6
+	red      = 0xff8393
+	panel    = 0x1b2037
+	edge     = 0x394765
+	blue     = 0x89caff
 )
 
+var img = image.NewRGBA(image.Rect(0, 0, width, expanded))
+var f = fmt.Sprintf
+var faces = map[int]font.Face{}
+var ttf, _ = opentype.Parse(gobold.TTF)
+
+func face(size int) font.Face {
+	if faces[size] == nil {
+		faces[size], _ = opentype.NewFace(ttf, &opentype.FaceOptions{Size: float64(size), DPI: 72, Hinting: font.HintingFull})
+	}
+	return faces[size]
+}
 func ink(c int) *image.Uniform {
 	return image.NewUniform(color.RGBA{byte(c >> 16), byte(c >> 8), byte(c), 255})
 }
 func box(x, y, w, h, c int) {
-	draw.Draw(img, image.Rect(x, y, x+w, y+h), ink(c), image.Point{}, draw.Src)
-}
-func label(x, y, c int, s string) {
-	d := font.Drawer{Dst: img, Src: ink(c), Face: face, Dot: fixed.P(x, y)}
-	d.DrawString(s)
-}
-
-var f = fmt.Sprintf
-
-type button struct{ x, y, w, h, id int }
-
-var buttons []button
-var open, confirm bool
-
-func height() int {
-	if open {
-		return 480
+	x1, y1 := min(width, x+w), min(expanded, y+h)
+	x = max(0, x)
+	y = max(0, y)
+	if x >= x1 || y >= y1 {
+		return
 	}
-	return 200
-}
-func btn(x, y, w, id int, s string, c int) {
-	buttons = append(buttons, button{x, y, w, 28, id})
-	box(x, y, w, 28, 0x30314d)
-	box(x, y+26, w, 2, 0x515279)
-	label(x+(w-font.MeasureString(face, s).Round())/2, y+19, c, s)
-}
-func click(id int) {
-	switch id {
-	case 0:
-		if g.Won {
-			if confirm {
-				reset()
-				confirm = false
-			} else {
-				confirm = true
-			}
-		} else {
-			g.Paused = !g.Paused
-		}
-	case 1:
-		open = !open
-		confirm = false
-	default:
-		inventoryClick(id)
+	r, g, b := byte(c>>16), byte(c>>8), byte(c)
+	start := y*img.Stride + x*4
+	row := img.Pix[start : start+4*(x1-x)]
+	for i := 0; i < len(row); i += 4 {
+		p := row[i : i+4]
+		p[0], p[1], p[2], p[3] = r, g, b, 255
+	}
+	for j := y + 1; j < y1; j++ {
+		copy(img.Pix[j*img.Stride+x*4:], row)
 	}
 }
-func bar(x, y, w, n, total, c int) { box(x, y, w, 6, 0x38334d); box(x, y, w*n/total, 6, c) }
 func sprite(x, y, k int, rows []string, p []int) {
-	for j, r := range rows {
-		for i, a := range r {
+	for j, row := range rows {
+		for i, a := range row {
 			if a != '.' {
 				box(x+i*k, y+j*k, k, k, p[a-'0'])
 			}
 		}
 	}
 }
-func scene() {
-	scroll := g.Distance * 6
-	moving := g.Walk < approach && g.Tick == 0 && g.Rest == 0 && !g.Won
-	mx := 420
-	if moving {
-		mx += (approach - g.Walk) * 13
+func measure(n int, s string) int { return font.MeasureString(face(n), s).Round() }
+func text(x, y, n, c int, s string) {
+	d := font.Drawer{Dst: img, Src: ink(c), Face: face(n), Dot: fixed.P(x, y)}
+	d.DrawString(s)
+}
+func middle(x, y, n, c int, s string) { text(x-measure(n, s)/2, y, n, c, s) }
+func right(x, y, n, c int, s string)  { text(x-measure(n, s), y, n, c, s) }
+func outlined(x, y, n, c int, s string) {
+	for _, o := range [][2]int{{-2, 0}, {2, 0}, {0, -2}, {0, 2}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}} {
+		middle(x+o[0], y+o[1], n, dark, s)
 	}
-
-	sky := [][4]int{{0x754685, 0xd46687, 0xff9276, 0xffcb82}, {0x422e77, 0x8252bb, 0xdd88d9, 0xffbcac}, {0x254375, 0x447abe, 0x77d4e4, 0xc3faf3}, {0x522448, 0x932e52, 0xe75047, 0xffa53c}, {0x211c47, 0x433470, 0x735196, 0xb55787}}[g.Stage]
-	for i, c := range sky {
-		box(0, 40+i*26, 800, 26, c)
-	}
-	for i := 0; i < 42; i++ {
-		box(i*157%800, 44+i*23%39, 3, 2, white)
-	}
-	for y := -10; y <= 10; y++ {
-		w := int(math.Sqrt(float64(100-y*y))) * 3
-		box(220-w, 88+y*3, 2*w, 3, 0xffedac)
-	}
-	for i := 0; i < 200; i++ {
-		x := i * 4
-		i := i + scroll/12
-		h := int(8 + 5*math.Sin(float64(i)*.13) + 3*math.Cos(float64(i)*.25))
-		box(x, 144-h*4, 4, h*4, 0x5b4069)
-	}
-	for i := 0; i < 34; i++ {
-		x := (i*143+848-scroll/2%848)%848 - 24
-		h := 6 + i*7%16
-		for j := 0; j < h; j++ {
-			w := (j/3 + 1) * 3
-			box(x-w, 144-(h-j)*4, w*2, 4, 0x30284e)
-		}
-	}
-	box(0, 140, 800, 20, 0x25203b)
-	box(0, 140, 800, 4, 0xd88b63)
-	for i := 0; i < 65; i++ {
-		box((i*113+810-scroll%810)%810-8, 144+i%3*3, 7, 3, 0x65415d)
-	}
-	x := 325
-	bob := 0
-	stride := 0
-	if moving {
-		if g.Distance <= approach {
-			x -= 7 * (approach - g.Walk)
-		}
-		stride = []int{0, 4, 8, 4, 0, -4, -8, -4}[g.Walk%8]
-		bob = []int{3, 1, 0, 1}[g.Walk%4]
-	}
-	if g.Tick%8 == 4 {
-		x += 24
-	}
-	box(x-6, 137, 62, 5, dark)
-	sprite(x, 80-bob, 4, []string{"..44444....", "..4..44....", "....22222..", "...2333332.", "...23222222", "...2100100.", "...2222222.", "..4422222..", ".444112211.", "44421255112", "44.2122221.", "4...155551."}, []int{dark, 0x454576, 0x9caeda, white, 0xe53852, gold})
-	for _, side := range []int{-1, 1} {
-		foot := x + 21 + side*(7+stride)
-		lift := 0
-		if moving && side*stride < 0 {
-			lift = 4
-		}
-		box(foot, 128-bob, 8, 12+bob-lift, 0x454576)
-		box(foot, 128-bob, 8, 4, 0x9caeda)
-		box(foot-1, 136-lift, 13, 4, 0x454576)
-	}
-	for i := 0; i < 10; i++ {
-		box(x+40+i*3, 114-bob-i*3, 6, 7, white)
-	}
-	box(x+39, 109-bob, 14, 4, gold)
-	k := 4
-	if boss() {
-		k = 7
-	}
-	y := 140 - k*10
-	if moving {
-		y -= []int{0, 6, 10, 12, 10, 6}[g.Walk%6]
-	} else if g.Tick%8 < 3 {
-		y -= 3
-	}
-	if !g.Won {
-		c := []int{0x42dfab, 0xe9a9ff, 0x66ccff, 0xff773f, 0xea446c}[g.Stage]
-		sprite(mx, y, k, []string{"..1......1..", "..11....11..", "..12222221..", ".1233222221.", "122222222221", "120022200221", "123322233221", "122222222221", ".1122222211.", "..11111111.."}, []int{dark, 0x472953, c, white})
-		if boss() {
-			box(mx+8, y-6, 66, 8, gold)
-			for i := 0; i < 3; i++ {
-				box(mx+8+i*28, y-15, 10, 10, gold)
-			}
-		}
-	}
-	if g.Tick%8 >= 4 && !g.Won {
-		label(408, 87, white, f("-%d", attack()*map[bool]int{true: 2, false: 1}[g.Tick%32 >= 28]))
+	middle(x, y, n, c, s)
+}
+func mix(a, b, j, total int) int {
+	blend := func(k int) int { return (((a>>k)&255)*(total-j) + ((b>>k)&255)*j) / total << k }
+	return blend(0) | blend(8) | blend(16)
+}
+func bevel(x, y, w, h, border, fill int) {
+	box(x+3, y, w-6, h, border)
+	box(x, y+3, w, h-6, border)
+	box(x+4, y+2, w-8, h-4, fill)
+	box(x+2, y+4, w-4, h-8, fill)
+}
+func bar(x, y, w, h, n, total, c int) {
+	box(x-1, y-1, w+2, h+2, dark)
+	box(x, y, w, h, 0x353c59)
+	l := min(w, max(0, w*n/max(total, 1)))
+	box(x, y, l, h, c)
+	box(x, y, l, 1, mix(c, white, 2, 5))
+}
+func window(x, w int) {
+	bevel(x, 256, w, 372, edge, panel)
+	box(x+4, 258, w-8, 38, 0x242c47)
+	box(x+4, 296, w-8, 2, edge)
+	for _, z := range []int{x + 4, x + w - 8} {
+		box(z, 260, 4, 4, 0x627190)
+		box(z, 620, 4, 4, 0x445271)
 	}
 }
-func render() {
-	buttons = nil
-	box(0, 0, 800, 480, dark)
-	scene()
-	label(14, 25, gold, "SZLAK RYCERZA")
-	label(166, 25, white, f("%d / 5    %s", g.Stage+1, stages[g.Stage]))
-	label(398, 25, gold, f("%d zł", g.Gold))
-	s := "Pauza"
-	if g.Paused {
-		s = "Wznów"
+func heading(x int, key, s string) { icon(key, x+10, 261, 2); text(x+50, 283, 16, white, s) }
+func height() int {
+	if tab != 0 {
+		return expanded
 	}
-	if g.Won {
-		s = "Od nowa"
-		if confirm {
-			s = "Na pewno?"
+	return compact
+}
+
+type button struct {
+	x, y, w, h, id int
+	hint           string
+}
+
+var buttons []button
+var mouseX, mouseY = -1, -1
+var hoverFor, prevID int
+
+func hit(v button, x, y int) bool { return x >= v.x && x < v.x+v.w && y >= v.y && y < v.y+v.h }
+func at(x, y int) button {
+	for _, v := range buttons {
+		if hit(v, x, y) {
+			return v
 		}
 	}
-	btn(482, 6, 104, 1, "Ekwipunek", mint)
-	btn(592, 6, 108, 0, s, white)
-	btn(706, 6, 38, 8, "–", white)
-	btn(750, 6, 38, 9, "×", white)
-	box(0, 156, 800, 44, dark)
-	label(14, 176, white, f("Rycerz   •   poz. %d      %d / %d", level(), g.HP, health()))
-	bar(14, 184, 212, g.HP, health(), mint)
-	name := monsters[g.Stage]
-	if boss() {
-		name = monsters[5]
+	return button{}
+}
+func target(x, y, w, h, id int, hint string) bool {
+	b := button{x, y, w, h, id, hint}
+	buttons = append(buttons, b)
+	return hit(b, mouseX, mouseY)
+}
+func tip() {
+	b := at(mouseX, mouseY)
+	if prevID != b.id {
+		hoverFor = 0
+		prevID = b.id
 	}
-	label(558, 176, white, f("%s   %d / %d", name, g.Enemy, enemyHP()))
-	bar(558, 184, 226, g.Enemy, enemyHP(), 0xff627a)
-	label(256, 182, grey, f("Walka %d/4", g.Kills+1))
-	label(357, 182, gold, g.Log)
-	if g.Won || g.Paused || g.Rest > 0 {
-		box(285, 63, 230, 38, dark)
-		s = "Przerwa"
-		if g.Won {
-			s = "Zwycięstwo!"
-		} else if g.Rest > 0 {
-			s = "Regeneracja…"
-		}
-		label(344, 88, gold, s)
-	}
-	if !open {
+	hoverFor++
+	if b.hint == "" || hoverFor < 8 {
 		return
 	}
-	inventory()
+	w := measure(13, b.hint) + 20
+	x := min(width-w-4, max(4, b.x+b.w/2-w/2))
+	y := b.y - 33
+	if y < 0 {
+		y = b.y + b.h + 3
+	}
+	bevel(x, y, w, 28, grey, dark)
+	text(x+10, y+19, 13, white, b.hint)
+}
+func action(x, y, w, id int, key, s string, c int, hint string) {
+	bg := mix(panel, c, 1, 7)
+	border := mix(panel, c, 2, 5)
+	if id == 0 {
+		bg = 0x242a40
+		border = edge
+		c = grey
+	} else if target(x, y, w, 38, id, hint) {
+		bg = mix(panel, c, 2, 7)
+		border = c
+	}
+	bevel(x, y, w, 38, border, bg)
+	n := 14
+	if measure(n, s)+46 > w {
+		n = 13
+	}
+	l := measure(n, s)
+	if key != "" {
+		l += 36
+	}
+	t := x + (w-l)/2
+	if key != "" {
+		icon(key, t, y+3, 2)
+		t += 36
+	}
+	text(t, y+24, n, c, s)
+}
+
+func render() {
+	buttons = buttons[:0]
+	box(0, 0, width, height(), dark)
+	battle()
+	header()
+	hud()
+	if tab != 0 {
+		switch tab {
+		case heroTab:
+			character(12)
+			drawPack(320)
+			detail(680)
+		case vaultTab:
+			drawPack(12)
+			drawVault(350)
+			detail(688)
+		case forgeTab:
+			character(12)
+			drawForge()
+			detail(680)
+		case mapTab:
+			drawMap()
+		}
+	}
+	drawCursor()
 }
