@@ -8,6 +8,7 @@ import (
 
 func TestCampaign(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("AppData", t.TempDir())
 	load()
 	open = true
 	render()

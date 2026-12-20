@@ -12,7 +12,7 @@ import (
 	"math"
 )
 
-var img = image.NewRGBA(image.Rect(0, 0, 800, 354))
+var img = image.NewRGBA(image.Rect(0, 0, 800, 480))
 var face = func() font.Face {
 	f, _ := opentype.Parse(gobold.TTF)
 	a, _ := opentype.NewFace(f, &opentype.FaceOptions{Size: 14, DPI: 72, Hinting: font.HintingFull})
@@ -47,7 +47,7 @@ var open, confirm bool
 
 func height() int {
 	if open {
-		return 354
+		return 480
 	}
 	return 200
 }
@@ -73,10 +73,8 @@ func click(id int) {
 	case 1:
 		open = !open
 		confirm = false
-	case 2, 3, 4:
-		equip(id - 2)
-	case 5, 6, 7:
-		upgrade(id - 5)
+	default:
+		inventoryClick(id)
 	}
 }
 func bar(x, y, w, n, total, c int) { box(x, y, w, 6, 0x38334d); box(x, y, w*n/total, 6, c) }
@@ -110,7 +108,7 @@ func scene() {
 	}
 	for i := 0; i < 200; i++ {
 		x := i * 4
-		i := i + scroll / 12
+		i := i + scroll/12
 		h := int(8 + 5*math.Sin(float64(i)*.13) + 3*math.Cos(float64(i)*.25))
 		box(x, 144-h*4, 4, h*4, 0x5b4069)
 	}
@@ -182,7 +180,7 @@ func scene() {
 }
 func render() {
 	buttons = nil
-	box(0, 0, 800, 354, dark)
+	box(0, 0, 800, 480, dark)
 	scene()
 	label(14, 25, gold, "SZLAK RYCERZA")
 	label(166, 25, white, f("%d / 5    %s", g.Stage+1, stages[g.Stage]))
@@ -225,24 +223,5 @@ func render() {
 	if !open {
 		return
 	}
-	box(0, 200, 800, 2, 0x42405d)
-	label(14, 223, white, f("Atak %d     •     Życie %d     •     Obrona %d     •     PD %d/30", attack(), health(), stat(2), g.XP%30))
-	label(494, 223, grey, "Łupy")
-	label(656, 223, grey, "Kuźnia")
-	for i, v := range gear {
-		y := 231 + i*39
-		label(14, y+19, gold, f("%s +%d", v, g.Equipped[i]))
-		label(142, y+19, grey, []string{"Atak +3", "Życie +12", "Atak i obrona +1"}[i]+" za rangę")
-		label(355, y+19, white, f("Kuźnia +%d", g.Forge[i]))
-		if g.Bag[i] > g.Equipped[i] {
-			btn(486, y, 145, i+2, f("Załóż +%d", g.Bag[i]), mint)
-		} else {
-			label(498, y+19, grey, "Brak lepszych")
-		}
-		c := gold
-		if g.Gold < cost(i) {
-			c = grey
-		}
-		btn(641, y, 145, i+5, f("Ulepsz • %d zł", cost(i)), c)
-	}
+	inventory()
 }

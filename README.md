@@ -18,3 +18,7 @@ Na Linuksie uruchom testy i kompilację
     GOOS=windows GOARCH=amd64 go build -ldflags="-H windowsgui -s -w" -o SzlakRycerza.exe .
 
 Licencje bibliotek i fontu Go Bold zawiera plik NOTICE.txt.
+
+## Ekwipunek
+
+Kliknij przedmiot w plecaku, aby porównać statystyki, założyć go lub sprzedać. Sprzedaż jest natychmiastowa. Kliknij ikonę przy rycerzu, aby ulepszyć wybrane miejsce w kuźni. Plecak mieści 15 różnych łupów. Duplikaty pomijamy. Przycisk „Załóż najlepsze” wybiera najwyższą rangę każdego rodzaju. Zapis z poprzedniej wersji jest wczytywany automatycznie.

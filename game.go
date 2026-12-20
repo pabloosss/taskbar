@@ -14,6 +14,7 @@ var gear = []string{"Miecz", "Pancerz", "Amulet"}
 const approach = 30
 
 type Game struct {
+	Pack                                          [15]int
 	Walk, Distance                                int
 	Stage, Kills, HP, Enemy, Gold, XP, Tick, Rest int
 	Equipped, Bag, Forge                          [3]int
@@ -31,7 +32,14 @@ func load() {
 	if json.Unmarshal(b, &g) != nil || g.Stage < 0 || g.Stage > 4 || g.Kills < 0 || g.Kills > 3 {
 		reset()
 	}
+	for i, r := range g.Bag {
+		if r > g.Equipped[i] && r <= 5 {
+			loot(i, r)
+		}
+	}
+	g.Bag = [3]int{}
 }
+
 func save() {
 	if path == "" {
 		return
@@ -42,7 +50,7 @@ func save() {
 		g.Log = "Błąd zapisu!"
 	}
 }
-func reset()         { g = Game{Log: "Wyruszasz na szlak"}; g.HP = health(); g.Enemy = enemyHP() }
+func reset()         { selected = 0; g = Game{Log: "Wyruszasz na szlak"}; g.HP = health(); g.Enemy = enemyHP() }
 func level() int     { return 1 + g.XP/30 }
 func stat(i int) int { return g.Equipped[i] + g.Forge[i] }
 func health() int    { return 85 + 15*level() + 12*stat(1) }
@@ -89,8 +97,8 @@ func step() {
 				return
 			}
 			i := (g.Stage*4 + g.Kills) % 3
-			g.Bag[i] = g.Stage + 1
 			g.Log = fmt.Sprintf("Łup: %s +%d", gear[i], g.Stage+1)
+			loot(i, g.Stage+1)
 			g.Kills++
 			if g.Kills == 4 {
 				g.Stage++
@@ -118,12 +126,6 @@ func step() {
 	}
 }
 func cost(i int) int { return 15 * (1 + g.Forge[i]) }
-func equip(i int) {
-	if g.Bag[i] > g.Equipped[i] {
-		g.Equipped[i] = g.Bag[i]
-		g.Log = "Założono: " + gear[i]
-	}
-}
 func upgrade(i int) {
 	if g.Gold >= cost(i) {
 		g.Gold -= cost(i)

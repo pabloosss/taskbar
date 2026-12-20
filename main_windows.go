@@ -26,7 +26,7 @@ type bitmap struct {
 	rest         [6]uint32
 }
 
-var info = bitmap{40, 800, -354, 1, 32, [6]uint32{}}
+var info = bitmap{40, 800, -480, 1, 32, [6]uint32{}}
 var blit = syscall.NewLazyDLL("gdi32.dll").NewProc("StretchDIBits")
 var win uintptr
 var area rect
@@ -41,7 +41,7 @@ func paint(w uintptr) {
 		img.Pix[i], img.Pix[i+2] = img.Pix[i+2], img.Pix[i]
 	}
 	dc := call("GetDC", w)
-	blit.Call(dc, 0, 0, 800, 354, 0, 0, 800, 354, ptr(&img.Pix[0]), ptr(&info), 0, 0xcc0020)
+	blit.Call(dc, 0, 0, 800, 480, 0, 0, 800, 480, ptr(&img.Pix[0]), ptr(&info), 0, 0xcc0020)
 	call("ReleaseDC", w, dc)
 }
 
