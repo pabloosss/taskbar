@@ -3,12 +3,12 @@ package main
 import "math"
 
 var tones = [...]int{0xafc3df, 0x63e4b7, 0x78cfff, 0xc39aff, 0xff9b58, 0xffd24f, 0xff558c, 0x68f7ff, 0xffffbe, 0xdf88ff}
-var statKeys = [4]string{"sword", "heart", "shield", "spark"}
-var statNames = [4]string{"Atak", "Życie", "Obrona", "Krytyk"}
+var statKeys = [5]string{"sword", "heart", "shield", "spark", "speed"}
+var statNames = [5]string{"Atak", "Życie", "Obrona", "Krytyk", "Szybkość"}
 
-func values(a attributes) [4]int { return [4]int{a.Atk, a.HP, a.Def, a.Crit} }
+func values(a attributes) [5]int { return [5]int{a.Atk, a.HP, a.Def, a.Crit, a.Haste} }
 func statStr(j, v int) string {
-	if j == 3 {
+	if j >= 3 {
 		return f("%d%%", v)
 	}
 	return f("%d", v)
@@ -106,11 +106,15 @@ func character(x int) {
 		slotCell(x+13+j/4*224, 309+j%4*52, equipment+i, item(i, g.Equipped[i]))
 	}
 	for j, v := range values(stats()) {
-		xx, yy := x+12+(j%2)*139, 526+(j/2)*45
-		bevel(xx, yy, 133, 40, 0x303b59, 0x151b31)
-		icon(statKeys[j], xx+3, yy+4, 2)
-		text(xx+37, yy+25, 12, grey, statNames[j])
-		right(xx+126, yy+25, 14, white, statStr(j, v))
+		xx, yy := x+12+(j%2)*139, 519+(j/2)*34
+		if j == 4 {
+			target(xx, yy, 272, 31, 0, "Szybkość marszu i ataku. Buty dają +1% za rangę.")
+			text(xx+151, yy+21, 12, mint, f("%.2f ataku/s", float64(v)/80))
+		}
+		bevel(xx, yy, 133, 31, 0x303b59, 0x151b31)
+		icon(statKeys[j], xx+6, yy+7, 1)
+		text(xx+26, yy+20, 12, grey, statNames[j])
+		right(xx+128, yy+20, 14, white, statStr(j, v))
 	}
 }
 func sortControl(x, id int) {
@@ -248,9 +252,9 @@ func detail(x int) {
 	right(x+w-15, 393, 13, gold, f("Kuźnia +%d", g.Forge[i]))
 	before := values(stats())
 	for j, a := range values(withGear(eq, plus)) {
-		y := 400 + 29*j
+		y := 400 + 24*j
 		if j%2 == 0 {
-			box(x+12, y, w-24, 29, 0x151b31)
+			box(x+12, y, w-24, 24, 0x151b31)
 		}
 		icon(statKeys[j], x+18, y+6, 1)
 		text(x+42, y+19, 13, grey, statNames[j])

@@ -25,7 +25,7 @@ func valid(p Game) bool {
 		}
 	}
 	for j, n := range p.Talents {
-		if n < 0 || n > 5 || n > 0 && j%3 != 0 && p.Talents[j-1] < 2 {
+		if n < 0 || n > 5 || n > 0 && parent[j] >= 0 && p.Talents[parent[j]] < 2 {
 			return false
 		}
 	}
@@ -108,7 +108,7 @@ func load() {
 		return
 	}
 	root := filepath.Join(dir, "SzlakRycerza")
-	path = filepath.Join(root, "save-v11.json")
+	path = filepath.Join(root, "save-v12.json")
 	b, err := os.ReadFile(path)
 	var loaded Game
 	if err == nil && json.Unmarshal(b, &loaded) == nil && valid(loaded) {
@@ -124,12 +124,13 @@ func load() {
 			return
 		}
 	}
-	for _, v := range []int{10, 9, 8, 7, 6, 5, 4} {
+	for _, v := range []int{11, 10, 9, 8, 7, 6, 5, 4} {
 		if b, e := os.ReadFile(filepath.Join(root, f("save-v%d.json", v))); e == nil {
 			var old Game
 			if json.Unmarshal(b, &old) == nil && old.Version == v {
 				old.Version = version
-				if old.Won {
+				old.HeroTick = old.Tick
+				if old.Won && v <= 10 {
 					old.Stage = 25
 					old.Kills = 0
 					old.Won = false

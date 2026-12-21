@@ -1,10 +1,14 @@
 package main
 
-var talents = [9]struct{ name, key, bonus string }{
+var talents = [15]struct{ name, key, bonus string }{
 	{"Siła", "sword", "+2 do ataku"}, {"Precyzja", "spark", "+3 p.p. szansy na krytyk"}, {"Gniew", "gem", "+10 p.p. premii Furii"},
 	{"Witalność", "heart", "+20 do życia"}, {"Hart", "shield", "+2 do obrony"}, {"Bastion", "helm", "+5 p.p. redukcji Osłony"},
 	{"Fortuna", "coin", "+5% złota z walk"}, {"Zielarstwo", "potion", "+5 p.p. leczenia"}, {"Skupienie", "star", "Odnowienie mocy −5%"},
+	{"Szybkość", "speed", "+4% szybkości"}, {"Egzekucja", "sword", "+10 p.p. obrażeń krytycznych"},
+	{"Kondycja", "heart", "+30 do życia"}, {"Pancerz", "shield", "+3 do obrony"},
+	{"Zwinność", "boot", "+3% szybkości"}, {"Nauka", "star", "+10% PD z walk"},
 }
+var parent = [15]int{-1, 0, 1, -1, 3, 4, -1, 6, 7, 0, 9, 3, 11, 6, 13}
 
 func points() int {
 	p := level() + 1
@@ -13,11 +17,11 @@ func points() int {
 	}
 	return p
 }
-func locked(i int) bool { return i%3 != 0 && g.Talents[i-1] < 2 }
+func locked(i int) bool { return parent[i] >= 0 && g.Talents[parent[i]] < 2 }
 func changeTalent(i int) {
 	old := health()
 	if i < 0 {
-		g.Talents = [9]int{}
+		g.Talents = [15]int{}
 	} else if !locked(i) && points() > 0 && g.Talents[i] < 5 {
 		g.Talents[i]++
 	}
@@ -90,6 +94,8 @@ func expansionClick(id int) {
 		buy()
 	case id >= 610 && id < 619:
 		changeTalent(id - 610)
+	case id >= 640 && id < 646:
+		changeTalent(id - 640 + 9)
 	case id == 619:
 		changeTalent(-1)
 	case id >= 620 && id < 623:
@@ -136,7 +142,7 @@ func drawShop() {
 	eq[shopSlot] = shopRank
 	after := values(withGear(eq, g.Forge))
 	for j, b := range values(stats()) {
-		y := 385 + 34*j
+		y := 380 + 29*j
 		icon(statKeys[j], 645, y, 1)
 		text(670, y+13, 14, grey, statNames[j])
 		right(818, y+13, 14, white, statStr(j, b))
@@ -163,39 +169,69 @@ func drawTalents() {
 	heading(12, "star", "Talenty")
 	text(200, 282, 15, mint, f("Wolne punkty   %d", points()))
 	action(759, 258, 180, 619, "left", "Zwróć punkty", gold, "Bezpłatnie resetuje wszystkie talenty")
-	for i, t := range talents {
-		x, y := 29+i/3*305, 312+i%3*90
-		c := skills[i/3].color
-		n := g.Talents[i]
-		key := t.key
-		if locked(i) {
-			c = grey
-			key = "lock"
-		}
-		if i%3 > 0 {
-			box(x+141, y-17, 5, 17, c)
-		}
-		border := edge
-		if !locked(i) && n < 5 && points() > 0 && target(x, y, 292, 74, 610+i, "Rozwiń za 1 punkt") {
-			border = c
-		}
-		if n > 0 {
-			border = c
-		}
-		bevel(x, y, 292, 74, border, mix(dark, c, 1, 10))
-		icon(key, x+10, y+20, 2)
-		text(x+53, y+26, 16, c, t.name)
-		right(x+276, y+26, 14, white, f("%d / 5", n))
-		text(x+53, y+48, 13, grey, t.bonus)
-		for j := 0; j < 5; j++ {
-			p := edge
-			if j < n {
-				p = c
+	middle(515, 283, 14, blue, f("Szybkość  %d%%", stats().Haste))
+	for branch := 0; branch < 3; branch++ {
+		cx := 172 + branch*308
+		base := branch * 3
+		c := skills[branch].color
+		for k, i := range []int{base, base + 1, base + 2, 9 + branch*2, 10 + branch*2} {
+			x, y := cx-71, 307
+			if k > 0 {
+				dir := -1
+				if k > 2 {
+					dir = 1
+				}
+				x += dir * 76
+				y += 94 * (1 + (k-1)%2)
+				link := edge
+				if !locked(i) {
+					link = c
+				}
+				if k%2 == 1 {
+					box(cx-2, y-26, 4, 14, link)
+					box(min(cx, x+71)-2, y-14, 80, 4, link)
+				}
+				box(x+69, y-14, 4, 14, link)
 			}
-			box(x+53+j*45, y+59, 42, 4, p)
+			talentNode(x, y, i, c)
 		}
 	}
-	middle(480, 603, 14, grey, "Kliknij talent, by wydać punkt. Dwie rangi odblokowują kolejny talent w tej kolumnie.")
+	middle(480, 603, 14, grey, "Wydaj 2 punkty w talencie, aby odblokować połączone gałęzie. Kliknij ikonę, aby rozwinąć talent.")
+}
+func talentNode(x, y, i, c int) {
+	t, n := talents[i], g.Talents[i]
+	id := 610 + i
+	if i >= 9 {
+		id = 640 + i - 9
+	}
+	border := edge
+	hint := t.name + " • " + t.bonus
+	if locked(i) {
+		c = grey
+		hint = "Wymaga: " + talents[parent[i]].name + " 2/5"
+	} else if n > 0 {
+		border = c
+	}
+	if target(x, y, 142, 72, id, hint) {
+		border = white
+	}
+	bevel(x, y, 142, 72, border, mix(dark, c, 1, 10))
+	icon(t.key, x+6, y+7, 1)
+	text(x+26, y+20, 13, c, t.name)
+	if locked(i) {
+		icon("lock", x+119, y+6, 1)
+	} else {
+		right(x+136, y+20, 11, white, f("%d/5", n))
+	}
+	bonus := []string{"+2 ataku", "+3% krytyka", "+10% furii", "+20 życia", "+2 obrony", "+5% osłony", "+5% złota", "+5% leczenia", "−5% odnowienia", "+4% szybkości", "+10% mocy kryt.", "+30 życia", "+3 obrony", "+3% szybkości", "+10% PD"}[i]
+	middle(x+71, y+44, 12, grey, bonus)
+	for j := 0; j < 5; j++ {
+		p := edge
+		if j < n {
+			p = c
+		}
+		box(x+12+j*24, y+55, 21, 6, p)
+	}
 }
 func drawSkills() {
 	descriptions := []string{f("+%d%% obrażeń przez 3 s", 50+10*g.Talents[2]), f("−%d%% obrażeń przez 3 s", 50+5*g.Talents[5]), f("Leczy %d%% maks. życia", 30+5*g.Talents[7])}

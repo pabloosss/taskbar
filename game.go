@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	version   = 11
+	version   = 12
 	stages    = 50
 	fights    = 5
 	approach  = 52
@@ -33,6 +33,7 @@ var places = [stages]string{
 }
 
 type Game struct {
+	HeroTick, Stride                          int
 	Legacy                                    [3]int
 	Cycle                                     int
 	Chests                                    [3][maxRank + 1]int
@@ -41,7 +42,7 @@ type Game struct {
 	Loop                                      bool
 	AutoSell                                  bool
 	Gems                                      int
-	Talents                                   [9]int
+	Talents                                   [15]int
 	Cooldown, Effect                          [3]int
 	Manual                                    [3]bool
 	Version                                   int
@@ -90,6 +91,7 @@ func enemyHP() int {
 	return v
 }
 func begin() {
+	g.HeroTick, g.Stride = 0, 0
 	g.Tick, g.Walk, g.Rest, g.Defeat, g.Hit, g.Hurt = 0, 0, 0, 0, 0, 0
 	g.Enemy = enemyHP()
 	g.HP = health()
@@ -113,7 +115,7 @@ func bounty() (int, int) {
 		xp *= 3
 		coins *= 4
 	}
-	return xp, coins * (100 + 5*g.Talents[6] + 20*g.Cycle) / 100
+	return xp * (100 + 10*g.Talents[14]) / 100, coins * (100 + 5*g.Talents[6] + 20*g.Cycle) / 100
 }
 func reward() {
 	xp, coins := bounty()
@@ -165,27 +167,36 @@ func step() {
 		}
 		return
 	}
+	g.Stride += stats().Haste
+	ticks := g.Stride / 100
+	g.Stride %= 100
 	if g.Walk < approach {
-		g.Walk++
-		g.Distance += 4
+		move := min(ticks, approach-g.Walk)
+		g.Walk += move
+		g.Distance += 4 * move
 		return
 	}
 	g.Tick++
-	switch g.Tick % cycle {
-	case 5:
-		g.Critical = (g.Tick/cycle*37+g.Stage*17+g.Kills*11+45)%100 < stats().Crit
+	for j := 0; j < ticks; j++ {
+		g.HeroTick++
+		if g.HeroTick%cycle != 5 {
+			continue
+		}
+		g.Critical = (g.HeroTick/cycle*37+g.Stage*17+g.Kills*11+45)%100 < stats().Crit
 		g.Hit = attack()
 		if g.Effect[0] > 0 {
 			g.Hit = g.Hit * (150 + 10*g.Talents[2]) / 100
 		}
 		if g.Critical {
-			g.Hit *= 2
+			g.Hit = g.Hit * (200 + 10*g.Talents[10]) / 100
 		}
 		g.Enemy = max(0, g.Enemy-g.Hit)
 		if g.Enemy == 0 {
 			reward()
+			return
 		}
-	case 13:
+	}
+	if g.Tick%cycle == 13 {
 		d := (6 + 4*g.Stage) * (100 + 25*g.Cycle) / 100
 		if boss() {
 			d += d / 6

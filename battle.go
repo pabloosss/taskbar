@@ -121,7 +121,8 @@ func battle() {
 	landscape(g.Stage, g.Distance, g.Frame)
 	hx, mx := 390, 535
 	p, q := 0, 0
-	t := g.Tick % cycle
+	t := g.HeroTick % cycle
+	enemyTime := g.Tick % cycle
 	if g.Won {
 		q = 4
 	} else if g.Rest > 0 {
@@ -145,15 +146,15 @@ func battle() {
 			q = 3
 			mx += 9
 		}
-		if t >= 10 {
+		if enemyTime >= 10 {
 			q = 2
 			lunge := 24
 			if boss() {
 				lunge = 19
 			}
-			mx -= min(t-9, 17-t) * lunge
+			mx -= min(enemyTime-9, 17-enemyTime) * lunge
 		}
-		if t >= 13 {
+		if enemyTime >= 13 {
 			p = 3
 			hx -= 8
 		}
@@ -192,16 +193,16 @@ func battle() {
 			}
 			outlined(mx+34, 99-(t-5)*6, n, c, f("−%d", g.Hit))
 		}
-		if t >= 13 && g.Hurt > 0 {
+		if enemyTime >= 13 && g.Hurt > 0 {
 			for j := 0; j < 3; j++ {
 				for k := 0; k < 8; k++ {
 					x := 405 + j*9 - k*3
-					y := 109 + k*5 + (t-13)*6
+					y := 109 + k*5 + (enemyTime-13)*6
 					box(x, y, 5, 7, 0xdf354b)
 					box(x+2, y, 3, 5, white)
 				}
 			}
-			outlined(hx-35, 90-(t-13)*6, 18, red, f("−%d", g.Hurt))
+			outlined(hx-35, 90-(enemyTime-13)*6, 18, red, f("−%d", g.Hurt))
 		}
 	}
 	if g.Walk < approach && !g.Paused && !g.Won && g.Rest == 0 && (boss() || g.Kills == 0) {
