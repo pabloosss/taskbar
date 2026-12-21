@@ -3,11 +3,17 @@ package main
 func drawMap() {
 	bevel(12, 52, 936, 578, edge, panel)
 	icon("map", 22, 57, 2)
-	text(64, 79, 17, white, "Mapa wyprawy")
+	action(66, 54, 104, actOne, "map", "I  1–25", mint, "Akt pierwszy")
+	action(178, 54, 120, actTwo, "star", "II  26–50", gold, "Akt drugi")
 	middle(480, 79, 14, mint, f("Aktualny etap %02d   •   %s", g.Stage+1, places[g.Stage]))
 	right(928, 79, 14, gold, f("Pokonane etapy    %d / %d", g.Unlocked, stages))
-	atlas()
-	for i := range places {
+	start := destination / 25 * 25
+	if start == 0 {
+		atlas()
+	} else {
+		starMap()
+	}
+	for i := start; i < start+25; i++ {
 		x, y := nodeXY(i)
 		hot := target(x-26, y-26, 52, 52, mapNode+i, places[i])
 		c := grey

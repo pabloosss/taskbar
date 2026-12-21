@@ -5,8 +5,8 @@ import (
 )
 
 const (
-	version   = 10
-	stages    = 25
+	version   = 11
+	stages    = 50
 	fights    = 5
 	approach  = 52
 	cycle     = 16
@@ -18,16 +18,23 @@ const (
 	pages     = stashSize / bagSize
 )
 
-var regions = [...]string{"Zielona Marchia", "Wyspy Przypływu", "Białe Szczyty", "Kraina Popiołu", "Cesarstwo Nocy"}
+var regions = [...]string{"Zielona Marchia", "Wyspy Przypływu", "Białe Szczyty", "Kraina Popiołu", "Cesarstwo Nocy", "Ogrody Księżyca", "Morze Gwiazd", "Kryształowa Pustka", "Słońce Zagłady", "Kres Wszechświata"}
 var places = [stages]string{
 	"Złoty Las", "Jeleni Bród", "Stare Dęby", "Zarośla", "Serce Puszczy",
 	"Biały Klif", "Port Mgieł", "Rafa Syren", "Zatoka Burz", "Tron Głębin",
 	"Śnieżny Jar", "Lodospad", "Przełęcz", "Szczyt Zorzy", "Pałac Zimy",
 	"Czarny Piasek", "Kuźnia Ognia", "Rzeka Lawy", "Krater", "Wrota Piekieł",
 	"Nocny Trakt", "Ciche Groby", "Most Widm", "Cytadela", "Tron Cieni",
+	"Srebrny Bór", "Polana Snów", "Korzenie Nocy", "Gaj Wyroczni", "Ołtarz Luny",
+	"Port Astralny", "Prąd Dusz", "Błękitny Wir", "Cieśnina Gwiazd", "Morskie Oko",
+	"Lodowy Szlak", "Groty Echa", "Iglice Mrozu", "Biały Wąwóz", "Serce Kryształu",
+	"Pył Komety", "Rozpadlina", "Złota Korona", "Brzeg Słońca", "Rdzeń Gwiazdy",
+	"Próg Pustki", "Martwa Orbita", "Droga Czasu", "Brama Nicości", "Ostatni Tron",
 }
 
 type Game struct {
+	Legacy                                    [3]int
+	Cycle                                     int
 	Chests                                    [3][maxRank + 1]int
 	Dropped                                   int
 	FirstChest                                bool
@@ -68,9 +75,15 @@ func variant() int {
 	}
 	return (g.Stage + g.Kills) % 3
 }
-func rankAt(stage int) int { return stage/5*3 + 1 + stage%5/2 }
+func rankAt(stage int) int {
+	if stage >= 25 {
+		return 16 + (stage-25)*9/25
+	}
+	return stage/5*3 + 1 + stage%5/2
+}
 func enemyHP() int {
 	v := (8+g.Stage*6)*(5+g.Kills/2) + 10
+	v = v * (100 + 25*g.Cycle + max(0, g.Stage-24)*2) / 100
 	if boss() {
 		return 2 * v
 	}
@@ -100,7 +113,7 @@ func bounty() (int, int) {
 		xp *= 3
 		coins *= 4
 	}
-	return xp, coins * (100 + 5*g.Talents[6]) / 100
+	return xp, coins * (100 + 5*g.Talents[6] + 20*g.Cycle) / 100
 }
 func reward() {
 	xp, coins := bounty()
@@ -122,7 +135,7 @@ func advance() {
 		}
 		if g.Stage == stages-1 {
 			g.Won = true
-			g.Log = "Tron Cieni zdobyty!"
+			g.Log = "Zdobyto Ostatni Tron!"
 			return
 		}
 		g.Stage++
@@ -173,7 +186,7 @@ func step() {
 			reward()
 		}
 	case 13:
-		d := 6 + 4*g.Stage
+		d := (6 + 4*g.Stage) * (100 + 25*g.Cycle) / 100
 		if boss() {
 			d += d / 6
 		}

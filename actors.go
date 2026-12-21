@@ -211,6 +211,15 @@ func knight(cx, bottom, scale, frame, pose int, ranks [8]int) {
 }
 
 func creatureName(world, variant int) string {
+	if world >= 5 {
+		return [5][4]string{
+			{"Lunatyk", "Zarodnik", "Nocny łowca", "Strażnik Luny"},
+			{"Rakołak", "Widmo fal", "Wąż komety", "Lewiatan"},
+			{"Odłamek", "Ćma pryzmy", "Koziorożec", "Golem Echa"},
+			{"Iskra", "Żmij słońca", "Kolos lawy", "Smok Korony"},
+			{"Zjawa", "Oko otchłani", "Rycerz czasu", "Władca Pustki"},
+		}[world-5][variant]
+	}
 	return [5][4]string{
 		{"Rosiczka", "Muchomor", "Gacek", "Prastary Dąb"},
 		{"Szczypiec", "Meduza", "Wąż morski", "Kraken"},
@@ -231,7 +240,18 @@ var beastColors = [5][9]int{
 
 func creature(cx, bottom, scale, frame, pose, world, variant int) {
 	a := actorArt{x: cx, y: bottom, k: scale}
-	copy(a.pal['1':], beastColors[world][:])
+	if world >= 5 {
+		world -= 5
+		copy(a.pal['1':], beastColors[(world+2)%5][:])
+		if variant == 3 {
+			icon("crown", cx-16, bottom-41*scale, 2)
+		}
+		for j := 0; j < 12; j++ {
+			box(cx-14*scale+(j*13%29)*scale, bottom-5-(j*19+frame*2)%(23*scale), 3, 3, skyColors[world])
+		}
+	} else {
+		copy(a.pal['1':], beastColors[world][:])
+	}
 	a.pal['#'] = 0x130f24
 	a.pal['w'] = 0xfffdf1
 	a.pal['g'] = 0xffb03e

@@ -221,6 +221,8 @@ func render() {
 			drawTalents()
 		case skillsTab:
 			drawSkills()
+		case legacyTab:
+			drawLegacy()
 		case tierTab:
 			drawTiers()
 		case chestTab:

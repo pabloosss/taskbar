@@ -108,7 +108,7 @@ func load() {
 		return
 	}
 	root := filepath.Join(dir, "SzlakRycerza")
-	path = filepath.Join(root, "save-v10.json")
+	path = filepath.Join(root, "save-v11.json")
 	b, err := os.ReadFile(path)
 	var loaded Game
 	if err == nil && json.Unmarshal(b, &loaded) == nil && valid(loaded) {
@@ -124,11 +124,21 @@ func load() {
 			return
 		}
 	}
-	for _, v := range []int{9, 8, 7, 6, 5, 4} {
+	for _, v := range []int{10, 9, 8, 7, 6, 5, 4} {
 		if b, e := os.ReadFile(filepath.Join(root, f("save-v%d.json", v))); e == nil {
 			var old Game
 			if json.Unmarshal(b, &old) == nil && old.Version == v {
 				old.Version = version
+				if old.Won {
+					old.Stage = 25
+					old.Kills = 0
+					old.Won = false
+					old.Unlocked = 25
+					old.Log = "Odblokowano akt II"
+					g = old
+					begin()
+					old = g
+				}
 				if valid(old) {
 					g = old
 					return

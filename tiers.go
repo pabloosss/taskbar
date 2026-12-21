@@ -32,7 +32,7 @@ func drawTiers() {
 		text(207, y+19, 14, white, f("+%d – +%d", t*3-2, t*3))
 		source, odds := f("Etapy %d–%d", 5*t-4, t*5), "—"
 		if t > 5 {
-			source = "Królewska • etap 25"
+			source = [...]string{"Etapy 26–34", "Etapy 35–42", "Etapy 43–50", "Skrzynki • 25, 50"}[t-6]
 			odds = f("%d%%", royalOdds[t-6])
 		}
 		text(310, y+19, 14, grey, source)
@@ -45,5 +45,5 @@ func drawTiers() {
 			}
 		}
 	}
-	middle(480, 606, 13, grey, "* Każdy z 3 przedmiotów jest losowany osobno. Zielona kreska oznacza posiadany sprzęt danego tieru.")
+	middle(480, 606, 13, grey, "* Szansa na pojedynczy przedmiot z królewskiej skrzynki etapu 25. Zielona kreska oznacza posiadany sprzęt danego tieru.")
 }

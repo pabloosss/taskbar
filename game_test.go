@@ -48,7 +48,7 @@ func TestCampaign(t *testing.T) {
 			}
 		}
 		t.Log(mode, frames/20, "s", deaths, "deaths, level", level(), g.Equipped)
-		if g.Unlocked != stages || !g.Won || len(bosses) != 5 {
+		if g.Unlocked != stages || !g.Won || len(bosses) != 10 {
 			t.Fatal(g)
 		}
 		for _, n := range g.Cleared {

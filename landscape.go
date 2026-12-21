@@ -584,6 +584,10 @@ func (s *scenery) scroll(src *scenery, offset int) {
 	}
 }
 func landscape(stage, distance, frame int) {
+	if stage >= 25 {
+		stellarScene(stage, distance, frame)
+		return
+	}
 	w := stage / 5
 	p := stageLight(stage)
 	sun := []int{338, 137, 311, 130, 332}[stage%5]

@@ -164,6 +164,7 @@ func battle() {
 	}
 	skillBar(hx)
 	chestHUD()
+	action(132, 54, 148, legacyTab, "crown", "Dziedzictwo", gold, "Stałe premie za złoto [D]")
 	action(12, 54, 112, tierTab, "gem", "Tiery", blue, "Tabela rang [I]")
 	key, msg, c := "play", "Pętla: wył.", grey
 	if g.Loop {

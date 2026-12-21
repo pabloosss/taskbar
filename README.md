@@ -1,6 +1,6 @@
-# Szlak Rycerza 10
+# Szlak Rycerza 11
 
-Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v10.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
+Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v11.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
 
 ![Walka i wyposażenie](assets/postac.png)
 
@@ -8,9 +8,15 @@ Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Ro
 
 Rycerz rusza automatycznie. Przy nowej grze otwórz **Postać** i załóż startowe przedmioty z plecaka. Włącz autozakładanie, jeśli chcesz, żeby rycerz sam wybierał mocniejszy sprzęt z plecaka i zakładał nowe, lepsze łupy. Przycisk **Załóż najlepsze** robi to jednorazowo. Przedmioty odłożone do skrytki zostają tam do ręcznego wyjęcia.
 
-Każdy z 25 etapów składa się z pięciu walk. Po porażce rycerz regeneruje siły i ponawia starcie. Za zwycięstwo zdobywa złoto, doświadczenie i sprzęt. Duplikaty automatycznie zamieniają się w złoto. Na końcu każdej krainy czeka boss. Z mapy możesz wrócić na odkryte etapy. Potwierdzenie podróży rozpoczyna wybrany etap od pierwszej walki. Za kolejne przejścia wypadają inne rodzaje sprzętu.
+Każdy z 50 etapów składa się z pięciu walk. Po porażce rycerz regeneruje siły i ponawia starcie. Za zwycięstwo zdobywa złoto, doświadczenie i sprzęt. Duplikaty automatycznie zamieniają się w złoto. Na końcu każdej krainy czeka boss. Z mapy możesz wrócić na odkryte etapy. Potwierdzenie podróży rozpoczyna wybrany etap od pierwszej walki. Za kolejne przejścia wypadają inne rodzaje sprzętu.
 
 ![Mapa pięciu krain](assets/mapa.png)
+
+## Akt II i Dziedzictwo
+
+Po etapie 25 otwiera się druga mapa. Wyłącz pętlę klawiszem P, aby przechodzić dalej. W akcie II zwykłe łupy mają rangi +16 do +24. Ostatni boss strzeże etapu 50.
+
+Klawisz D otwiera Dziedzictwo. Za złoto trwale rozwijasz atak, życie i obronę. Każda ścieżka kosztuje na początku 250 zł. Kolejne zakupy kosztują 250 + 125n + 15n², gdzie n to poziom ścieżki. Po etapie 50 możesz tu rozpocząć Nową grę +. Drugie kliknięcie zeruje postęp mapy i liczniki przejść, zachowując poziom, złoto, przedmioty i ulepszenia. Każda kolejna kampania dodaje 25% bazowego ataku i życia wrogów oraz 20% bazowego złota z walk.
 
 ## Ekwipunek
 
@@ -24,7 +30,7 @@ Osiem miejsc na sprzęt obejmuje miecz, pancerz, amulet, hełm, tarczę, buty, p
 
 Kliknij Łupy lub naciśnij C. Pierwsze zwycięstwo gwarantuje skrzynkę. Później zwykły wróg ma 20% szans na drewnianą i 5% na srebrną. Każdy boss daje królewską, także podczas powtórek. Skrzynki mają osobny schowek. Możesz otworzyć jedną lub do dziesięciu wybranego typu.
 
-Drewniana daje jeden losowy przedmiot z rangi etapu, srebrna dwa o rangę wyższe, królewska trzy o dwie rangi wyższe. Limit wynosi +15 z wyjątkiem królewskiej skrzynki z etapu 25. Dla każdego z trzech przedmiotów osobno losowany jest tier mityczny (55%, +16–18), niebiański (30%, +19–21), boski (12%, +22–24) lub kosmiczny (3%, +25–27). Każda ranga w tierze jest równie prawdopodobna. Tabelę otwiera klawisz I. Każda zawiera też złoto i kryształy. Duplikaty zamieniają się w złoto. Działają ustawienia autosprzedaży i autozakładania.
+Drewniana daje jeden losowy przedmiot z rangi etapu, srebrna dwa o rangę wyższe, królewska trzy o dwie rangi wyższe. W pierwszym akcie limit wynosi +15 z wyjątkiem królewskiej skrzynki z etapu 25. Dla każdego z trzech przedmiotów osobno losowany jest tier mityczny (55%, +16–18), niebiański (30%, +19–21), boski (12%, +22–24) lub kosmiczny (3%, +25–27). Każda ranga w tierze jest równie prawdopodobna. Tabelę otwiera klawisz I. Każda zawiera też złoto i kryształy. Duplikaty zamieniają się w złoto. Działają ustawienia autosprzedaży i autozakładania.
 
 ## Pętla i sprzedaż hurtowa
 
@@ -66,7 +72,7 @@ Przytrzymaj wskaźnik nad ikoną, aby przeczytać podpowiedź. Po zminimalizowan
 
 ## Zapis
 
-Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v10.json`. Przy pierwszym uruchomieniu wersja 10 sprawdza najpierw `save-v9.json`, potem `save-v8.json`, potem `save-v7.json`, potem `save-v6.json`, potem `save-v5.json`, a następnie `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
+Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v11.json`. Przy pierwszym uruchomieniu wersja 11 sprawdza najpierw `save-v10.json`, potem `save-v9.json`, potem `save-v8.json`, potem `save-v7.json`, potem `save-v6.json`, potem `save-v5.json`, a następnie `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
 
 ## Budowanie
 
@@ -74,10 +80,10 @@ Wymagany Go 1.24.4 lub nowszy. Polecenie `go generate` pobiera narzędzie go-win
 
     go generate .
     go test ./...
-    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v10.exe .
+    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v11.exe .
 
 Na Linuksie ostatnie polecenie ma postać
 
-    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v10.exe .
+    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v11.exe .
 
 Licencje bibliotek i fontu Go Bold zawiera plik NOTICE.txt.

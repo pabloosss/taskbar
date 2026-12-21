@@ -16,6 +16,10 @@ func TestSpeedAndAtlas(t *testing.T) {
 	click(mapTab)
 	render()
 	for i := range places {
+		if i == 25 {
+			click(actTwo)
+			render()
+		}
 		x, y := nodeXY(i)
 		if at(x, y).id != mapNode+i {
 			t.Fatal(i)

@@ -143,6 +143,14 @@ func click(id int) {
 	switch {
 	case id >= heroTab && id <= skillsTab:
 		choosePanel(id)
+	case id == actOne || id == actTwo:
+		start := (id - actOne) * 25
+		destination = min(start+24, max(start, g.Unlocked))
+		if g.Stage/25 == start/25 {
+			destination = g.Stage
+		}
+	case id >= legacyTab:
+		legacyClick(id, was)
 	case id == tierTab:
 		choosePanel(tierTab)
 	case id >= chestTab:

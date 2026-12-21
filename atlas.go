@@ -17,6 +17,9 @@ var stops = [...]image.Point{
 }
 
 func nodeXY(i int) (int, int) {
+	if i >= 25 {
+		return starNode(i - 25)
+	}
 	return 16 + stops[i].X*928/344, 94 + stops[i].Y*434/161
 }
 
