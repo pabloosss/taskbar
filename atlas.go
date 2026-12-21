@@ -17,7 +17,7 @@ var stops = [...]image.Point{
 }
 
 func nodeXY(i int) (int, int) {
-	return 16 + stops[i].X*2, 298 + stops[i].Y*2
+	return 16 + stops[i].X*928/344, 94 + stops[i].Y*434/161
 }
 
 var atlasCache *image.RGBA
@@ -30,19 +30,17 @@ func atlas() {
 		m.scenery()
 		m.clouds()
 		m.trail()
-		atlasCache = image.NewRGBA(image.Rect(0, 0, 688, 322))
-		for y, row := range m {
-			for x, c := range row {
-				for dy := 0; dy < 2; dy++ {
-					k := atlasCache.PixOffset(x*2, y*2+dy)
-					pix := atlasCache.Pix[k : k+8]
-					pix[0], pix[1], pix[2], pix[3] = byte(c>>16), byte(c>>8), byte(c), 255
-					copy(pix[4:], pix[:4])
-				}
+		atlasCache = image.NewRGBA(image.Rect(0, 0, 928, 434))
+		for y := 0; y < 434; y++ {
+			for x := 0; x < 928; x++ {
+				c := m[y*161/434][x*344/928]
+				k := atlasCache.PixOffset(x, y)
+				pix := atlasCache.Pix[k : k+4]
+				pix[0], pix[1], pix[2], pix[3] = byte(c>>16), byte(c>>8), byte(c), 255
 			}
 		}
 	}
-	draw.Draw(img, image.Rect(16, 298, 704, 620), atlasCache, image.Point{}, draw.Src)
+	draw.Draw(img, image.Rect(16, 94, 944, 528), atlasCache, image.Point{}, draw.Src)
 }
 
 type atlasTiles [161][344]int

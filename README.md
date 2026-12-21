@@ -1,6 +1,6 @@
-# Szlak Rycerza 9
+# Szlak Rycerza 10
 
-Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v9.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
+Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v10.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
 
 ![Walka i wyposażenie](assets/postac.png)
 
@@ -57,8 +57,8 @@ Kryształy zastępują złoto w kuźni. Rozbiórka daje jeden kryształ za każd
 | E | Postać i plecak |
 | S | Skrytka |
 | K | Kuźnia |
-| M | Mapa |
-| T | Tempo 1× lub 2× |
+| M | Powiększona mapa. Walka trwa w tle. |
+| T | Tempo 1× → 2× → 5× → 10× → 1× |
 | Spacja | Pauza lub wznowienie |
 | Esc | Zwiń panel |
 
@@ -66,7 +66,7 @@ Przytrzymaj wskaźnik nad ikoną, aby przeczytać podpowiedź. Po zminimalizowan
 
 ## Zapis
 
-Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v9.json`. Przy pierwszym uruchomieniu wersja 9 sprawdza najpierw `save-v8.json`, potem `save-v7.json`, potem `save-v6.json`, potem `save-v5.json`, a następnie `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
+Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v10.json`. Przy pierwszym uruchomieniu wersja 10 sprawdza najpierw `save-v9.json`, potem `save-v8.json`, potem `save-v7.json`, potem `save-v6.json`, potem `save-v5.json`, a następnie `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
 
 ## Budowanie
 
@@ -74,10 +74,10 @@ Wymagany Go 1.24.4 lub nowszy. Polecenie `go generate` pobiera narzędzie go-win
 
     go generate .
     go test ./...
-    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v9.exe .
+    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v10.exe .
 
 Na Linuksie ostatnie polecenie ma postać
 
-    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v9.exe .
+    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v10.exe .
 
 Licencje bibliotek i fontu Go Bold zawiera plik NOTICE.txt.

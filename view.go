@@ -186,6 +186,12 @@ func action(x, y, w, id int, key, s string, c int, hint string) {
 func render() {
 	buttons = buttons[:0]
 	box(0, 0, width, height(), dark)
+	if tab == mapTab {
+		header()
+		drawMap()
+		tip()
+		return
+	}
 	battle()
 	header()
 	hud()
@@ -219,8 +225,7 @@ func render() {
 			drawTiers()
 		case chestTab:
 			drawChests()
-		case mapTab:
-			drawMap()
+
 		}
 	}
 	drawCursor()

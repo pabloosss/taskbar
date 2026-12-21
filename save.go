@@ -12,7 +12,7 @@ var savedGame Game
 
 func valid(p Game) bool {
 	if p.Version != version || p.Stage < 0 || p.Stage >= stages || p.Unlocked < p.Stage || p.Unlocked > stages || p.Kills < 0 || p.Kills >= fights ||
-		p.XP < 0 || p.Gold < 0 || p.HP < 0 || p.Enemy < 0 || p.Speed < 1 || p.Speed > 2 || p.LastDrop < 0 || p.LastDrop >= slots*(maxRank+1) {
+		p.XP < 0 || p.Gold < 0 || p.HP < 0 || p.Enemy < 0 || !(p.Speed == 1 || p.Speed == 2 || p.Speed == 5 || p.Speed == 10) || p.LastDrop < 0 || p.LastDrop >= slots*(maxRank+1) {
 		return false
 	}
 	if p.Frame < 0 || p.Tick < 0 || p.Distance < 0 || p.Walk < 0 || p.Walk > approach ||
@@ -108,7 +108,7 @@ func load() {
 		return
 	}
 	root := filepath.Join(dir, "SzlakRycerza")
-	path = filepath.Join(root, "save-v9.json")
+	path = filepath.Join(root, "save-v10.json")
 	b, err := os.ReadFile(path)
 	var loaded Game
 	if err == nil && json.Unmarshal(b, &loaded) == nil && valid(loaded) {
@@ -124,7 +124,7 @@ func load() {
 			return
 		}
 	}
-	for _, v := range []int{8, 7, 6, 5, 4} {
+	for _, v := range []int{9, 8, 7, 6, 5, 4} {
 		if b, e := os.ReadFile(filepath.Join(root, f("save-v%d.json", v))); e == nil {
 			var old Game
 			if json.Unmarshal(b, &old) == nil && old.Version == v {

@@ -160,7 +160,8 @@ func click(id int) {
 			g.Paused = !g.Paused
 		}
 	case id == speedButton:
-		g.Speed = 3 - g.Speed
+		speeds := []int{1, 2, 5, 10}
+		g.Speed = speeds[(slices.Index(speeds, g.Speed)+1)%len(speeds)]
 	case id == closePanel:
 		tab = 0
 	case id == sortPack || id == sortVault:

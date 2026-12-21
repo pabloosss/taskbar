@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	version   = 9
+	version   = 10
 	stages    = 25
 	fights    = 5
 	approach  = 52
