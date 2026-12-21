@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	version   = 4
+	version   = 5
 	stages    = 25
 	fights    = 5
 	approach  = 52
@@ -26,6 +26,9 @@ var places = [stages]string{
 }
 
 type Game struct {
+	Talents                                   [9]int
+	Cooldown, Effect                          [3]int
+	Manual                                    [3]bool
 	Version                                   int
 	Pack                                      [bagSize]int
 	Stash                                     [stashSize]int
@@ -88,7 +91,7 @@ func bounty() (int, int) {
 		xp *= 3
 		coins *= 4
 	}
-	return xp, coins
+	return xp, coins * (100 + 5*g.Talents[6]) / 100
 }
 func reward() {
 	xp, coins := bounty()
@@ -119,6 +122,7 @@ func step() {
 		return
 	}
 	g.Frame++
+	tickSkills()
 	if g.Defeat > 0 {
 		g.Defeat--
 		if g.Defeat == 0 {
@@ -143,6 +147,9 @@ func step() {
 	case 5:
 		g.Critical = (g.Tick/cycle*37+g.Stage*17+g.Kills*11+45)%100 < stats().Crit
 		g.Hit = attack()
+		if g.Effect[0] > 0 {
+			g.Hit = g.Hit * (150 + 10*g.Talents[2]) / 100
+		}
 		if g.Critical {
 			g.Hit *= 2
 		}
@@ -156,6 +163,9 @@ func step() {
 			d += d / 6
 		}
 		g.Hurt = max(1, d-stats().Def)
+		if g.Effect[1] > 0 {
+			g.Hurt = g.Hurt * (50 - 5*g.Talents[5]) / 100
+		}
 		g.HP = max(0, g.HP-g.Hurt)
 		if g.HP == 0 {
 			g.Rest = 60

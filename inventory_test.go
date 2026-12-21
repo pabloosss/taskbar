@@ -89,7 +89,7 @@ func TestUI(t *testing.T) {
 		visit(i)
 		g.Kills = 4
 		g.Enemy = enemyHP()
-		for j := heroTab; j <= mapTab; j++ {
+		for j := heroTab; j <= skillsTab; j++ {
 			choosePanel(j)
 			render()
 			for _, b := range buttons {

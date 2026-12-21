@@ -11,20 +11,23 @@ func header() {
 	icon("flag", 7, 5, 2)
 	text(44, 27, 15, gold, f("%02d", g.Stage+1))
 	text(74, 27, 15, white, places[g.Stage])
-	for i, key := range []string{"bag", "chest", "anvil", "map"} {
-		x := 218 + 108*i
+	for i, key := range []string{"bag", "chest", "anvil", "map", "coin", "star", "spark"} {
+		x := 216 + i*62
+		hot := target(x, 0, 62, 44, i+1, []string{"Ekwipunek [E]", "Skrytka [S]", "Kuźnia [K]", "Mapa świata [M]", "Sklep [B]", "Talenty [R]", "Umiejętności [U]"}[i])
 		c := grey
-		hot := target(x, 0, 108, 44, i+1, []string{"Ekwipunek  [E]", "Skrytka  [S]", "Kuźnia  [K]", "Mapa świata  [M]"}[i])
-		if tab == i+1 {
-			box(x, 0, 108, 42, 0x2a3654)
-			box(x, 40, 108, 4, gold)
-			c = gold
-		} else if hot {
-			box(x, 0, 108, 42, 0x252c48)
+		if tab == i+1 || hot {
+			box(x, 0, 62, 42, 0x293654)
 			c = white
 		}
-		icon(key, x+7, 5, 2)
-		text(x+43, 27, 14, c, []string{"Postać", "Skrytka", "Kuźnia", "Mapa"}[i])
+		if tab == i+1 {
+			box(x, 41, 62, 3, gold)
+			c = gold
+		}
+		icon(key, x+23, 4, 1)
+		middle(x+31, 35, 12, c, []string{"Postać", "Skrytka", "Kuźnia", "Mapa", "Sklep", "Talenty", "Moce"}[i])
+		if i == 5 && points() > 0 {
+			box(x+44, 7, 5, 5, mint)
+		}
 	}
 	box(652, 8, 2, 26, edge)
 	icon("coin", 664, 5, 2)
@@ -159,6 +162,7 @@ func battle() {
 	if !g.Won {
 		creature(mx, 180, 3, g.Frame, q, world(), variant())
 	}
+	skillBar(hx)
 	if g.Defeat > 0 {
 		xp, coins := bounty()
 		y := 73 + g.Defeat*2

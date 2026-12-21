@@ -21,10 +21,10 @@ func withGear(eq, forge [slots]int) attributes {
 		eq[i] += forge[i]
 	}
 	return attributes{
-		Atk:  8 + 2*level() + 3*eq[0] + eq[2] + eq[6] + 2*eq[7],
-		HP:   88 + 12*level() + 14*eq[1] + 7*eq[3] + 5*eq[5],
-		Def:  eq[4] + eq[2]/2 + eq[3]/2,
-		Crit: min(60, 10+eq[6]+eq[7]),
+		Atk:  8 + 2*g.Talents[0] + 2*level() + 3*eq[0] + eq[2] + eq[6] + 2*eq[7],
+		HP:   88 + 20*g.Talents[3] + 12*level() + 14*eq[1] + 7*eq[3] + 5*eq[5],
+		Def:  2*g.Talents[4] + eq[4] + eq[2]/2 + eq[3]/2,
+		Crit: min(80, 10+3*g.Talents[1]+eq[6]+eq[7]),
 	}
 }
 func stats() attributes { return withGear(g.Equipped, g.Forge) }

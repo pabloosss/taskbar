@@ -7,6 +7,9 @@ const (
 	vaultTab
 	forgeTab
 	mapTab
+	shopTab
+	talentsTab
+	skillsTab
 	pauseButton
 	speedButton
 	closePanel
@@ -73,6 +76,8 @@ func choosePanel(id int) {
 		}
 	case forgeTab:
 		selected = equipment
+	case shopTab:
+		refreshShop()
 	case mapTab:
 		destination = g.Stage
 	}
@@ -127,8 +132,10 @@ func click(id int) {
 	was := prompt
 	prompt = 0
 	switch {
-	case id >= heroTab && id <= mapTab:
+	case id >= heroTab && id <= skillsTab:
 		choosePanel(id)
+	case id >= 600:
+		expansionClick(id)
 	case id == locationButton:
 		choosePanel(mapTab)
 	case id == pauseButton:

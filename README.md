@@ -1,6 +1,6 @@
-# Szlak Rycerza 4
+# Szlak Rycerza 5
 
-Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v4.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
+Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v5.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
 
 ![Walka i wyposażenie](assets/postac.png)
 
@@ -20,10 +20,22 @@ Osiem miejsc na sprzęt obejmuje miecz, pancerz, amulet, hełm, tarczę, buty, p
 
 **Kuźnia** ulepsza wybrane miejsce na postaci. Wybierz ikonę po lewej i sprawdź koszt oraz zmianę statystyk po prawej. Bonus zostaje po wymianie sprzętu.
 
+## Rozwój rycerza
+
+**Sklep** oferuje osiem rodzajów wyposażenia za złoto zdobyte w grze. Ranga oferty jest o jeden wyższa niż ranga łupów na najdalszym odblokowanym etapie, do +15. Otwórz sklep ponownie po awansie. Wybierz ikonę, sprawdź różnicę statystyk i kliknij przycisk zakupu. Sprzedajesz w plecaku.
+
+**Talenty** dają dwa punkty na start i dodatkowy punkt za każdy awans. Dwie rangi otwierają następny talent w kolumnie. Każdy z dziewięciu talentów ma pięć rang. Możesz bezpłatnie zwrócić wszystkie punkty.
+
+**Moce** działają automatycznie. Furia zwiększa obrażenia, Osłona zmniejsza otrzymywane obrażenia, a Odnowa przywraca życie. Każdą moc możesz przełączyć na tryb ręczny. W walce kliknij ikonę w lewym dolnym rogu scenerii lub użyj klawisza. Liczby pokazują sekundy do odnowienia mocy w czasie gry.
+
 ## Sterowanie
 
 | Klawisz | Działanie |
 | --- | --- |
+| B | Sklep |
+| R | Talenty |
+| U | Moce |
+| 1 / 2 / 3 | Furia / Osłona / Odnowa |
 | E | Postać i plecak |
 | S | Skrytka |
 | K | Kuźnia |
@@ -36,7 +48,7 @@ Przytrzymaj wskaźnik nad ikoną, aby przeczytać podpowiedź. Po zminimalizowan
 
 ## Zapis
 
-Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v4.json`. Przy pierwszym uruchomieniu wersja 4 może wczytać poprzedni plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
+Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v5.json`. Przy pierwszym uruchomieniu wersja 5 wczytuje zapis z pliku `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
 
 ## Budowanie
 
@@ -44,10 +56,10 @@ Wymagany Go 1.24.4 lub nowszy. Polecenie `go generate` pobiera narzędzie go-win
 
     go generate .
     go test ./...
-    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v4.exe .
+    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v5.exe .
 
 Na Linuksie ostatnie polecenie ma postać
 
-    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v4.exe .
+    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v5.exe .
 
 Licencje bibliotek i fontu Go Bold zawiera plik NOTICE.txt.

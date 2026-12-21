@@ -203,6 +203,12 @@ func render() {
 			character(12)
 			drawForge()
 			detail(680)
+		case shopTab:
+			drawShop()
+		case talentsTab:
+			drawTalents()
+		case skillsTab:
+			drawSkills()
 		case mapTab:
 			drawMap()
 		}
