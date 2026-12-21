@@ -198,7 +198,11 @@ func render() {
 		case vaultTab:
 			drawPack(12)
 			drawVault(350)
-			detail(688)
+			if selected == tidy {
+				drawCleanup()
+			} else {
+				detail(688)
+			}
 		case forgeTab:
 			character(12)
 			drawForge()

@@ -19,7 +19,7 @@ func TestProgression(t *testing.T) {
 		t.Fatal(err)
 	}
 	load()
-	if g.Version != 5 || points() != 4 {
+	if g.Version != version || points() != 4 {
 		t.Fatal(g)
 	}
 	click(shopTab)

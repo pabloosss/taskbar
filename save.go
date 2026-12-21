@@ -98,7 +98,7 @@ func load() {
 		return
 	}
 	root := filepath.Join(dir, "SzlakRycerza")
-	path = filepath.Join(root, "save-v5.json")
+	path = filepath.Join(root, "save-v6.json")
 	b, err := os.ReadFile(path)
 	var loaded Game
 	if err == nil && json.Unmarshal(b, &loaded) == nil && valid(loaded) {
@@ -114,13 +114,15 @@ func load() {
 			return
 		}
 	}
-	if b, e := os.ReadFile(filepath.Join(root, "save-v4.json")); e == nil {
-		var old Game
-		if json.Unmarshal(b, &old) == nil && old.Version == 4 {
-			old.Version = version
-			if valid(old) {
-				g = old
-				return
+	for _, v := range []int{5, 4} {
+		if b, e := os.ReadFile(filepath.Join(root, f("save-v%d.json", v))); e == nil {
+			var old Game
+			if json.Unmarshal(b, &old) == nil && old.Version == v {
+				old.Version = version
+				if valid(old) {
+					g = old
+					return
+				}
 			}
 		}
 	}

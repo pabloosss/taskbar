@@ -1,6 +1,6 @@
-# Szlak Rycerza 5
+# Szlak Rycerza 6
 
-Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v5.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
+Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v6.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
 
 ![Walka i wyposażenie](assets/postac.png)
 
@@ -19,6 +19,12 @@ Osiem miejsc na sprzęt obejmuje miecz, pancerz, amulet, hełm, tarczę, buty, p
 **Skrytka** mieści 96 przedmiotów na czterech stronach. Przeciągaj ikony między oknami lub klikaj je prawym przyciskiem. Możesz również zamienić dwa zajęte pola miejscami. Gdy plecak jest pełny, nowe łupy trafiają do skrytki. Przycisk „Sortuj” porządkuje cały wybrany magazyn według rangi od najwyższej.
 
 **Kuźnia** ulepsza wybrane miejsce na postaci. Wybierz ikonę po lewej i sprawdź koszt oraz zmianę statystyk po prawej. Bonus zostaje po wymianie sprzętu.
+
+## Porządki w skrytce
+
+W panelu Skrytka wybierz **Porządki**. Gra porównuje przedmioty z plecaka, czterech stron skrytki i założonego zestawu. Zachowuje założony sprzęt oraz najlepszy egzemplarz każdego rodzaju. Wszystkie słabsze przedmioty możesz sprzedać za złoto albo rozłożyć na kryształy. Drugie kliknięcie potwierdza operację. Jeśli lista zmieni się przed potwierdzeniem, trzeba sprawdzić ją ponownie.
+
+Kryształy zastępują złoto w kuźni. Rozbiórka daje jeden kryształ za każdą rangę przedmiotu. Opcjonalna autosprzedaż obejmuje wyłącznie nowe łupy z walk słabsze niż najlepszy posiadany sprzęt tego rodzaju. Domyślnie jest wyłączona.
 
 ## Rozwój rycerza
 
@@ -48,7 +54,7 @@ Przytrzymaj wskaźnik nad ikoną, aby przeczytać podpowiedź. Po zminimalizowan
 
 ## Zapis
 
-Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v5.json`. Przy pierwszym uruchomieniu wersja 5 wczytuje zapis z pliku `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
+Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v6.json`. Przy pierwszym uruchomieniu wersja 6 najpierw sprawdza `save-v5.json`, a następnie `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
 
 ## Budowanie
 
@@ -56,10 +62,10 @@ Wymagany Go 1.24.4 lub nowszy. Polecenie `go generate` pobiera narzędzie go-win
 
     go generate .
     go test ./...
-    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v5.exe .
+    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v6.exe .
 
 Na Linuksie ostatnie polecenie ma postać
 
-    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v5.exe .
+    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v6.exe .
 
 Licencje bibliotek i fontu Go Bold zawiera plik NOTICE.txt.

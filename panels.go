@@ -145,7 +145,11 @@ func drawPack(x int) {
 			id = 0
 		}
 		action(x+14, 535, w-28, id, "chest", "Schowaj wszystko", gold, "Przenieś do skrytki tyle, ile się zmieści")
-		middle(x+w/2, 602, 13, grey, "Prawy przycisk przenosi przedmiot")
+		key, msg := "close", "Autosprzedaż łupów wył."
+		if g.AutoSell {
+			key, msg = "check", "Autosprzedaż łupów wł."
+		}
+		action(x+14, 578, w-28, autoSale, key, msg, mint, "Sprzedaje nowe łupy słabsze od najlepszych posiadanych")
 	}
 }
 func drawVault(x int) {
@@ -160,7 +164,7 @@ func drawVault(x int) {
 	action(x+14, 535, 60, prevPage, "left", "", grey, "Poprzednia strona")
 	middle(x+164, 560, 15, white, f("Strona  %d / 4", page+1))
 	action(x+254, 535, 60, nextPage, "right", "", grey, "Następna strona")
-	middle(x+164, 602, 13, grey, "Pełny plecak? Nowe łupy trafią tutaj.")
+	action(x+14, 578, 300, tidy, "spark", "Porządki", gold, "Sprzedaj lub rozłóż słabsze przedmioty")
 }
 func drawForge() {
 	window(320, 348)
@@ -257,17 +261,19 @@ func detail(x int) {
 		if tab == forgeTab {
 			id := forgeButton
 			label := f("Ulepsz za %d zł", cost(i))
-			sub := f("Dostępne złoto   %d", g.Gold)
 			if g.Gold < cost(i) {
 				id = 0
-				sub = f("Brakuje %d zł", cost(i)-g.Gold)
+			}
+			gemID := forgeGems
+			if g.Gems < gemPrice(i) {
+				gemID = 0
 			}
 			if g.Forge[i] >= maxRank {
 				id = 0
+				gemID = 0
 				label = "Maks. ranga"
-				sub = "W pełni ulepszono"
 			}
-			middle(x+w/2, 554, 14, grey, sub)
+			action(x+14, 528, w-28, gemID, "gem", f("Ulepsz za %d • masz %d", gemPrice(i), g.Gems), blue, "Zapłać kryształami z rozbiórki")
 			action(x+14, 574, w-28, id, "coin", label, gold, "Ulepsz to miejsce na stałe")
 		} else {
 			middle(x+w/2, 554, 13, grey, "Ulepsz wybrane miejsce")

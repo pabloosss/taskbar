@@ -134,6 +134,8 @@ func click(id int) {
 	switch {
 	case id >= heroTab && id <= skillsTab:
 		choosePanel(id)
+	case id >= tidy:
+		manage(id, was)
 	case id >= 600:
 		expansionClick(id)
 	case id == locationButton:
