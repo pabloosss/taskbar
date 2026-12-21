@@ -70,7 +70,7 @@ func manage(id, was int) {
 		g.AutoSell = !g.AutoSell
 	case forgeGems:
 		i := selected - equipment
-		if i < 0 || i >= slots || g.Forge[i] >= maxRank || g.Gems < gemPrice(i) {
+		if i < 0 || i >= slots || g.Forge[i] >= forgeCap || g.Gems < gemPrice(i) {
 			return
 		}
 		hp := health()

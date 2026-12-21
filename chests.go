@@ -62,7 +62,11 @@ func openBoxes(t, n int) {
 		g.Gems += (t + 1) * r
 		first := rand.IntN(slots)
 		for k := 0; k <= t; k++ {
-			v := item((first+k)%slots, min(maxRank, r+t))
+			rarity := min(15, r+t)
+			if t == 2 && r == 15 {
+				rarity = royalRank(rand.IntN(100), rand.IntN(3))
+			}
+			v := item((first+k)%slots, rarity)
 			status := "Plecak"
 			if owned(v) || g.AutoSell && rank(v) < bestRanks()[kind(v)] {
 				g.Gold += worth(v)
@@ -164,8 +168,10 @@ func drawChests() {
 	if lift > 0 {
 		icon("spark", 442, 344+opening*2, 3)
 	}
-	if r > 0 {
-		middle(466, 512, 15, white, f("Następna skrzynka • sprzęt +%d", min(maxRank, r+t)))
+	if t == 2 && r == 15 {
+		middle(466, 512, 15, gold, "Etap 25 • sprzęt +16 do +27")
+	} else if r > 0 {
+		middle(466, 512, 15, white, f("Następna skrzynka • sprzęt +%d", min(15, r+t)))
 	} else {
 		middle(466, 512, 14, grey, "Zdobądź kolejną w walce")
 	}

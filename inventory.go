@@ -3,8 +3,8 @@ package main
 import "fmt"
 
 var gear = [slots]string{"Miecz", "Pancerz", "Amulet", "Hełm", "Tarcza", "Buty", "Pierścień", "Rękawice"}
-var suffix = [maxRank + 1]string{"rekruta", "dziczy", "dębu", "gaju", "rafy", "sztormu", "głębin", "śniegu", "lodu", "zorzy", "iskier", "magmy", "ognia", "mgły", "nocy", "cieni"}
-var quality = [...]string{"Stal", "Szmaragd", "Szafir", "Ametyst", "Rubin", "Złoto"}
+var suffix = [maxRank + 1]string{"rekruta", "dziczy", "dębu", "gaju", "rafy", "sztormu", "głębin", "śniegu", "lodu", "zorzy", "iskier", "magmy", "ognia", "mgły", "nocy", "cieni", "run", "feniksa", "smoka", "chmur", "nieba", "eteru", "słońca", "bogów", "wieczności", "gwiazd", "pulsara", "kosmosu"}
+var quality = [...]string{"Stal", "Szmaragd", "Szafir", "Ametyst", "Rubin", "Złoto", "Mityczny", "Niebiański", "Boski", "Kosmiczny"}
 
 // Ground loot has positive rank. Rank 0 is standard issue and takes no space.
 func item(slot, rank int) int { return rank*slots + slot }
@@ -117,7 +117,7 @@ func sell(j int) {
 }
 func cost(i int) int { return 25 * (1 + g.Forge[i]) }
 func upgrade(i int) bool {
-	if i < 0 || i >= slots || g.Forge[i] >= maxRank || g.Gold < cost(i) {
+	if i < 0 || i >= slots || g.Forge[i] >= forgeCap || g.Gold < cost(i) {
 		return false
 	}
 	old := health()

@@ -5,15 +5,17 @@ import (
 )
 
 const (
-	version   = 8
+	version   = 9
 	stages    = 25
 	fights    = 5
 	approach  = 52
 	cycle     = 16
 	slots     = 8
-	maxRank   = 15
+	maxRank   = 27
+	forgeCap  = 15
 	bagSize   = 24
-	stashSize = 96
+	stashSize = 192
+	pages     = stashSize / bagSize
 )
 
 var regions = [...]string{"Zielona Marchia", "Wyspy Przypływu", "Białe Szczyty", "Kraina Popiołu", "Cesarstwo Nocy"}

@@ -164,6 +164,7 @@ func battle() {
 	}
 	skillBar(hx)
 	chestHUD()
+	action(12, 54, 112, tierTab, "gem", "Tiery", blue, "Tabela rang [I]")
 	key, msg, c := "play", "Pętla: wył.", grey
 	if g.Loop {
 		key, msg, c = "check", f("Pętla • %d", g.Cleared[g.Stage]), mint

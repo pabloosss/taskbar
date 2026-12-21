@@ -215,6 +215,8 @@ func render() {
 			drawTalents()
 		case skillsTab:
 			drawSkills()
+		case tierTab:
+			drawTiers()
 		case chestTab:
 			drawChests()
 		case mapTab:

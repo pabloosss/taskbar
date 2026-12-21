@@ -2,7 +2,7 @@ package main
 
 import "math"
 
-var tones = [...]int{0xafc3df, 0x63e4b7, 0x78cfff, 0xc39aff, 0xff9b58, 0xffd24f}
+var tones = [...]int{0xafc3df, 0x63e4b7, 0x78cfff, 0xc39aff, 0xff9b58, 0xffd24f, 0xff558c, 0x68f7ff, 0xffffbe, 0xdf88ff}
 var statKeys = [4]string{"sword", "heart", "shield", "spark"}
 var statNames = [4]string{"Atak", "Życie", "Obrona", "Krytyk"}
 
@@ -169,7 +169,7 @@ func drawVault(x int) {
 		slotCell(x+11+j%6*52, 309+j/6*52, vault+i, g.Stash[i])
 	}
 	action(x+14, 535, 60, prevPage, "left", "", grey, "Poprzednia strona")
-	middle(x+164, 560, 15, white, f("Strona  %d / 4", page+1))
+	middle(x+164, 560, 15, white, f("Strona  %d / %d", page+1, pages))
 	action(x+254, 535, 60, nextPage, "right", "", grey, "Następna strona")
 	action(x+163, 578, 151, multi, "coin", "Sprzedaż", mint, "Zaznacz przedmioty do sprzedaży")
 	action(x+14, 578, 143, tidy, "spark", "Porządki", gold, "Sprzedaj lub rozłóż słabsze przedmioty")
@@ -188,8 +188,8 @@ func drawForge() {
 			box(x, y, 3, 4, gold)
 		}
 	}
-	middle(494, 519, 16, gold, f("%s    +%d / %d", gear[i], g.Forge[i], maxRank))
-	for j := 0; j < maxRank; j++ {
+	middle(494, 519, 16, gold, f("%s    +%d / %d", gear[i], g.Forge[i], forgeCap))
+	for j := 0; j < forgeCap; j++ {
 		c := edge
 		if j < g.Forge[i] {
 			c = gold
@@ -238,7 +238,7 @@ func detail(x int) {
 	label := "Po założeniu"
 	if worn {
 		label = "Po ulepszeniu"
-		if plus[i] < maxRank {
+		if plus[i] < forgeCap {
 			plus[i]++
 		}
 	} else {
@@ -276,7 +276,7 @@ func detail(x int) {
 			if g.Gems < gemPrice(i) {
 				gemID = 0
 			}
-			if g.Forge[i] >= maxRank {
+			if g.Forge[i] >= forgeCap {
 				id = 0
 				gemID = 0
 				label = "Maks. ranga"

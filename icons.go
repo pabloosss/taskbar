@@ -16,7 +16,11 @@ var (
 	sunInk        = []int{0x0b1021, 0x773045, 0xb65a29, 0xf6a428, 0xffdb51, 0xfff9ad, 0x522058, 0xae2153, 0xfa4771, 0xffc7ba}
 	roseInk       = []int{0x0b1021, 0x761f4f, 0xb82e4f, 0xf74b58, 0xff8891, 0xffefce, 0x455487, 0x768dca, 0xb3d9f9, 0xffffff}
 	ivoryInk      = []int{0x0b1021, 0x383960, 0x6874a1, 0x9daece, 0xdae4f7, 0xfffbec, 0x573153, 0xac6839, 0xe3aa49, 0xffdf84}
-	equipmentInks = [][]int{steelInk, jadeInk, azureInk, violetInk, fireInk, sunInk}
+	equipmentInks = [][]int{steelInk, jadeInk, azureInk, violetInk, fireInk, sunInk,
+		{dark, 0x601538, 0xb51850, 0xff3270, 0xff99b7, white, 0x300c43, 0xbb2863, gold, white},
+		{dark, 0x18477d, 0x0873ae, 0x13d9f9, 0x8cffff, white, 0x22234c, 0x738bff, 0xacffff, white},
+		{dark, 0x9e5d23, 0xffb837, 0xffe977, 0xfff9c9, 0xffffff, 0x803031, 0xd58411, 0xfffcdd, white},
+		{dark, 0x30116e, 0x5922b7, 0x9824ff, 0xf77aff, white, 0x0e2257, 0x3067ff, 0x51f3ff, white}}
 )
 
 var uiGlyphs = map[string]glyphTile{
@@ -513,7 +517,7 @@ func gearIcon(slot, rank, x, y, scale int) {
 	if slot < 0 || slot >= len(gearTiles) {
 		return
 	}
-	tier := (max(0, min(15, rank)) + 2) / 3
+	tier := (max(0, min(maxRank, rank)) + 2) / 3
 	p := equipmentInks[tier]
 	sprite(x, y, scale, gearTiles[slot], p)
 	if tier == 0 {
@@ -567,7 +571,21 @@ func gearIcon(slot, rank, x, y, scale int) {
 		px(12, 0, 1, 3, 9)
 		px(12, 1, 1, 1, 5)
 	}
-	if tier == 5 {
+	if tier >= 6 {
+		for _, d := range []int{1, 13} {
+			px(d, 5, 1, 4, 8)
+			px(d+1, 6, 1, 2, 4)
+		}
+		if tier >= 8 {
+			px(6, 1, 4, 1, 8)
+			px(7, 0, 2, 3, 9)
+		}
+		if tier == 9 {
+			px(12, 12, 3, 1, 8)
+			px(13, 11, 1, 3, 5)
+		}
+	}
+	if tier >= 5 {
 		px(1, 11, 3, 1, 4)
 		px(2, 10, 1, 3, 4)
 		px(2, 11, 1, 1, 5)

@@ -63,7 +63,7 @@ func tickSkills() {
 var shopSlot, shopRank int
 
 func refreshShop() {
-	shopRank = min(maxRank, rankAt(min(g.Unlocked, stages-1))+1)
+	shopRank = min(15, rankAt(min(g.Unlocked, stages-1))+1)
 	shopSlot = 0
 	for i := range gear {
 		if !owned(item(i, shopRank)) {

@@ -143,6 +143,8 @@ func click(id int) {
 	switch {
 	case id >= heroTab && id <= skillsTab:
 		choosePanel(id)
+	case id == tierTab:
+		choosePanel(tierTab)
 	case id >= chestTab:
 		chestClick(id)
 	case id >= tidy:
@@ -227,9 +229,9 @@ func click(id int) {
 		tab = forgeTab
 	case id == prevPage || id == nextPage:
 		if id == prevPage {
-			page = (page + 3) % 4
+			page = (page + pages - 1) % pages
 		} else {
-			page = (page + 1) % 4
+			page = (page + 1) % pages
 		}
 		if selected == multi {
 			return

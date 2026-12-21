@@ -1,6 +1,6 @@
-# Szlak Rycerza 8
+# Szlak Rycerza 9
 
-Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v8.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
+Polskie RPG na Windows x64, które działa w małym oknie nad paskiem zadań. Rozpakuj paczkę i uruchom **SzlakRycerza-v9.exe**. Gra działa lokalnie i nie wymaga instalacji. Przeciągnij krajobraz, aby zmienić położenie okna. Otwarcie lub zamknięcie panelu przywraca położenie w prawym dolnym rogu.
 
 ![Walka i wyposażenie](assets/postac.png)
 
@@ -14,9 +14,9 @@ Każdy z 25 etapów składa się z pięciu walk. Po porażce rycerz regeneruje s
 
 ## Ekwipunek
 
-Osiem miejsc na sprzęt obejmuje miecz, pancerz, amulet, hełm, tarczę, buty, pierścień i rękawice. Każdy rodzaj ma 15 rang łupów. Kliknij ikonę, aby porównać statystyki. Przeciągnij przedmiot na właściwe miejsce przy rycerzu lub kliknij go prawym przyciskiem w panelu postaci. Sprzedaż wymaga drugiego kliknięcia przycisku z koszem.
+Osiem miejsc na sprzęt obejmuje miecz, pancerz, amulet, hełm, tarczę, buty, pierścień i rękawice. Każdy rodzaj ma 27 rang łupów. Kliknij ikonę, aby porównać statystyki. Przeciągnij przedmiot na właściwe miejsce przy rycerzu lub kliknij go prawym przyciskiem w panelu postaci. Sprzedaż wymaga drugiego kliknięcia przycisku z koszem.
 
-**Skrytka** mieści 96 przedmiotów na czterech stronach. Przeciągaj ikony między oknami lub klikaj je prawym przyciskiem. Możesz również zamienić dwa zajęte pola miejscami. Gdy plecak jest pełny, nowe łupy trafiają do skrytki. Przycisk „Sortuj” porządkuje cały wybrany magazyn według rangi od najwyższej.
+**Skrytka** mieści 192 przedmioty na ośmiu stronach. Przeciągaj ikony między oknami lub klikaj je prawym przyciskiem. Możesz również zamienić dwa zajęte pola miejscami. Gdy plecak jest pełny, nowe łupy trafiają do skrytki. Przycisk „Sortuj” porządkuje cały wybrany magazyn według rangi od najwyższej.
 
 **Kuźnia** ulepsza wybrane miejsce na postaci. Wybierz ikonę po lewej i sprawdź koszt oraz zmianę statystyk po prawej. Bonus zostaje po wymianie sprzętu.
 
@@ -24,7 +24,7 @@ Osiem miejsc na sprzęt obejmuje miecz, pancerz, amulet, hełm, tarczę, buty, p
 
 Kliknij Łupy lub naciśnij C. Pierwsze zwycięstwo gwarantuje skrzynkę. Później zwykły wróg ma 20% szans na drewnianą i 5% na srebrną. Każdy boss daje królewską, także podczas powtórek. Skrzynki mają osobny schowek. Możesz otworzyć jedną lub do dziesięciu wybranego typu.
 
-Drewniana daje jeden losowy przedmiot z rangi etapu, srebrna dwa o rangę wyższe, królewska trzy o dwie rangi wyższe. Maksymalna ranga to 15. Każda zawiera też złoto i kryształy. Duplikaty zamieniają się w złoto. Działają ustawienia autosprzedaży i autozakładania.
+Drewniana daje jeden losowy przedmiot z rangi etapu, srebrna dwa o rangę wyższe, królewska trzy o dwie rangi wyższe. Limit wynosi +15 z wyjątkiem królewskiej skrzynki z etapu 25. Dla każdego z trzech przedmiotów osobno losowany jest tier mityczny (55%, +16–18), niebiański (30%, +19–21), boski (12%, +22–24) lub kosmiczny (3%, +25–27). Każda ranga w tierze jest równie prawdopodobna. Tabelę otwiera klawisz I. Każda zawiera też złoto i kryształy. Duplikaty zamieniają się w złoto. Działają ustawienia autosprzedaży i autozakładania.
 
 ## Pętla i sprzedaż hurtowa
 
@@ -34,7 +34,7 @@ Wybierz Skrytka → Sprzedaż. Klikaj ikony w plecaku i na różnych stronach sk
 
 ## Porządki w skrytce
 
-W panelu Skrytka wybierz **Porządki**. Gra porównuje przedmioty z plecaka, czterech stron skrytki i założonego zestawu. Zachowuje założony sprzęt oraz najlepszy egzemplarz każdego rodzaju. Wszystkie słabsze przedmioty możesz sprzedać za złoto albo rozłożyć na kryształy. Drugie kliknięcie potwierdza operację. Jeśli lista zmieni się przed potwierdzeniem, trzeba sprawdzić ją ponownie.
+W panelu Skrytka wybierz **Porządki**. Gra porównuje przedmioty z plecaka, ośmiu stron skrytki i założonego zestawu. Zachowuje założony sprzęt oraz najlepszy egzemplarz każdego rodzaju. Wszystkie słabsze przedmioty możesz sprzedać za złoto albo rozłożyć na kryształy. Drugie kliknięcie potwierdza operację. Jeśli lista zmieni się przed potwierdzeniem, trzeba sprawdzić ją ponownie.
 
 Kryształy zastępują złoto w kuźni. Rozbiórka daje jeden kryształ za każdą rangę przedmiotu. Opcjonalna autosprzedaż obejmuje wyłącznie nowe łupy z walk słabsze niż najlepszy posiadany sprzęt tego rodzaju. Domyślnie jest wyłączona.
 
@@ -66,7 +66,7 @@ Przytrzymaj wskaźnik nad ikoną, aby przeczytać podpowiedź. Po zminimalizowan
 
 ## Zapis
 
-Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v8.json`. Przy pierwszym uruchomieniu wersja 8 sprawdza najpierw `save-v7.json`, potem `save-v6.json`, potem `save-v5.json`, a następnie `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
+Gra zapisuje stan mniej więcej co dwie sekundy, po operacjach na sprzęcie i przy zamknięciu. Plik zapisu to `%AppData%\SzlakRycerza\save-v9.json`. Przy pierwszym uruchomieniu wersja 9 sprawdza najpierw `save-v8.json`, potem `save-v7.json`, potem `save-v6.json`, potem `save-v5.json`, a następnie `save-v4.json`. Jeśli go nie znajdzie, sprawdza starszy plik `save.json` z tego samego katalogu. Zostawia oryginał bez zmian. Przy imporcie starszym niż wersja 4 zachowuje doświadczenie, złoto, sprzęt i odblokowane etapy. Przelicza poziom i statystyki według nowych zasad oraz zaczyna bieżącą walkę od początku. Po zwycięstwie w wersji 3 wyprawa trwa od etapu 6.
 
 ## Budowanie
 
@@ -74,10 +74,10 @@ Wymagany Go 1.24.4 lub nowszy. Polecenie `go generate` pobiera narzędzie go-win
 
     go generate .
     go test ./...
-    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v8.exe .
+    go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v9.exe .
 
 Na Linuksie ostatnie polecenie ma postać
 
-    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v8.exe .
+    GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-H windowsgui -s -w" -o SzlakRycerza-v9.exe .
 
 Licencje bibliotek i fontu Go Bold zawiera plik NOTICE.txt.

@@ -47,14 +47,14 @@ func TestChests(t *testing.T) {
 }
 func TestFullChest(t *testing.T) {
 	isolate(t)
-	for i := 8; i < 128; i++ {
+	for i := 8; i < slots*(maxRank+1); i++ {
 		rewardItem(i)
 	}
 	g.Chests[2][15] = 1
 	before := g
 	click(chestTab)
 	click(804)
-	if receipt.Sold != 3 || receipt.Gold != 480 || receipt.Gems != 45 || g.Pack != before.Pack || g.Stash != before.Stash {
+	if receipt.Sold != 3 || receipt.Gold != 255+worth(receipt.Items[0])+worth(receipt.Items[1])+worth(receipt.Items[2]) || receipt.Gems != 45 || g.Pack != before.Pack || g.Stash != before.Stash {
 		t.Fatal(receipt)
 	}
 	opening = 0
