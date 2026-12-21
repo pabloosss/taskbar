@@ -14,6 +14,9 @@ func storage(id int) *int {
 	return nil
 }
 func pick(id int) bool {
+	if selected == multi {
+		return false
+	}
 	if p := storage(id); p != nil && *p != 0 {
 		dragFrom = id
 		dragCode = *p

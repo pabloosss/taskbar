@@ -6,6 +6,12 @@ const (
 	salvageAll
 	autoSale
 	forgeGems
+	toggleLoop
+	multi
+	markAll
+	clearMarks
+	sellMarked
+	endSale
 )
 
 type batch struct {
@@ -46,6 +52,18 @@ func surplus() batch {
 func gemPrice(i int) int { return 5 * (g.Forge[i] + 1) }
 func manage(id, was int) {
 	switch id {
+	case toggleLoop:
+		if g.Won {
+			visit(g.Stage)
+		}
+		g.Loop = !g.Loop
+	case multi, clearMarks:
+		selected = multi
+		clear(marked[:])
+	case endSale:
+		selected = backpack
+	case markAll:
+		marked = surplus().Items
 	case tidy:
 		selected = tidy
 	case autoSale:
@@ -60,9 +78,17 @@ func manage(id, was int) {
 		g.Forge[i]++
 		adjustHP(hp)
 		flash("Ulepszono: " + gear[i])
-	case sellAll, salvageAll:
+	case sellAll, salvageAll, sellMarked:
 		b := surplus()
-		if selected != tidy || b.Gems == 0 {
+		if id == sellMarked {
+			if selected != multi {
+				return
+			}
+			b = markedBatch()
+		} else if selected != tidy {
+			return
+		}
+		if b.Gems == 0 {
 			return
 		}
 		if was != id || b != pending {
@@ -77,7 +103,8 @@ func manage(id, was int) {
 				}
 			}
 		}
-		if id == sellAll {
+		if id != salvageAll {
+			clear(marked[:])
 			g.Gold += 5 * b.Gems
 			flash(f("Sprzedaż  +%d zł", 5*b.Gems))
 		} else {
@@ -118,4 +145,45 @@ func drawCleanup() {
 	}
 	middle(818, 556, 13, blue, f("Kryształy w kuźni: %d", g.Gems))
 	action(700, 574, 236, backpack, "left", "Wróć", grey, "Anuluj")
+}
+
+var marked [slots * (maxRank + 1)]bool
+
+func markedBatch() batch {
+	b := surplus()
+	for v, ok := range b.Items {
+		if !ok || marked[v] {
+			continue
+		}
+		b.Items[v] = false
+		b.Gems -= rank(v)
+		if locate(g.Pack[:], v) >= 0 {
+			b.Pack--
+		} else {
+			b.Stash--
+		}
+	}
+	return b
+}
+func drawSale() {
+	b := markedBatch()
+	if pending != b {
+		prompt = 0
+	}
+	window(688, 260)
+	heading(688, "coin", "Sprzedaż hurtowa")
+	middle(818, 325, 15, white, f("Zaznaczono: %d", b.Pack+b.Stash))
+	middle(818, 348, 13, grey, f("Plecak: %d   Skrytka: %d", b.Pack, b.Stash))
+	middle(818, 375, 13, mint, "Klikaj przedmioty na liście.")
+	middle(818, 394, 13, grey, "Kłódka chroni najlepszy sprzęt.")
+	action(700, 408, 236, markAll, "check", "Wszystkie słabsze", mint, "Plecak i wszystkie strony skrytki")
+	action(700, 451, 236, clearMarks, "close", "Odznacz wszystko", grey, "Wyczyść wybór")
+	label, id := f("Sprzedaj za %d zł", 5*b.Gems), sellMarked
+	if b.Gems == 0 {
+		id = 0
+	} else if prompt == id {
+		label = f("Potwierdź • %d zł", 5*b.Gems)
+	}
+	action(700, 505, 236, id, "coin", label, gold, "Potwierdź drugim kliknięciem")
+	action(700, 574, 236, endSale, "left", "Wróć", grey, "Zakończ wybieranie")
 }

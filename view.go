@@ -198,7 +198,9 @@ func render() {
 		case vaultTab:
 			drawPack(12)
 			drawVault(350)
-			if selected == tidy {
+			if selected == multi {
+				drawSale()
+			} else if selected == tidy {
 				drawCleanup()
 			} else {
 				detail(688)

@@ -163,6 +163,11 @@ func battle() {
 		creature(mx, 180, 3, g.Frame, q, world(), variant())
 	}
 	skillBar(hx)
+	key, msg, c := "play", "Pętla: wył.", grey
+	if g.Loop {
+		key, msg, c = "check", f("Pętla • %d", g.Cleared[g.Stage]), mint
+	}
+	action(808, 153, 140, toggleLoop, key, msg, c, "Powtarzaj bieżący etap [P] • licznik ukończeń")
 	if g.Defeat > 0 {
 		xp, coins := bounty()
 		y := 73 + g.Defeat*2

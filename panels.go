@@ -58,6 +58,13 @@ func slotCell(x, y, id, code int) {
 		box(x+42-w, y+31, w+3, 13, dark)
 		text(x+43-w, y+42, 11, color, v)
 	}
+	if tab == vaultTab && selected == multi {
+		if rank(code) >= bestRanks()[i] {
+			icon("lock", x+27, y, 1)
+		} else if marked[code] {
+			icon("check", x+8, y+7, 2)
+		}
+	}
 	if worn && g.Forge[i] > 0 {
 		icon("star", x, y, 1)
 	}
@@ -164,7 +171,8 @@ func drawVault(x int) {
 	action(x+14, 535, 60, prevPage, "left", "", grey, "Poprzednia strona")
 	middle(x+164, 560, 15, white, f("Strona  %d / 4", page+1))
 	action(x+254, 535, 60, nextPage, "right", "", grey, "Następna strona")
-	action(x+14, 578, 300, tidy, "spark", "Porządki", gold, "Sprzedaj lub rozłóż słabsze przedmioty")
+	action(x+163, 578, 151, multi, "coin", "Sprzedaż", mint, "Zaznacz przedmioty do sprzedaży")
+	action(x+14, 578, 143, tidy, "spark", "Porządki", gold, "Sprzedaj lub rozłóż słabsze przedmioty")
 }
 func drawForge() {
 	window(320, 348)

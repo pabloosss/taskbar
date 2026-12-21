@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	version   = 6
+	version   = 7
 	stages    = 25
 	fights    = 5
 	approach  = 52
@@ -26,6 +26,7 @@ var places = [stages]string{
 }
 
 type Game struct {
+	Loop                                      bool
 	AutoSell                                  bool
 	Gems                                      int
 	Talents                                   [9]int
@@ -79,6 +80,7 @@ func visit(stage int) {
 	if stage < 0 || stage >= stages || stage > g.Unlocked {
 		return
 	}
+	g.Loop = false
 	g.Stage = stage
 	g.Kills = 0
 	g.Won = false
@@ -107,6 +109,11 @@ func advance() {
 	if g.Kills == fights-1 {
 		g.Cleared[g.Stage]++
 		g.Unlocked = max(g.Unlocked, g.Stage+1)
+		if g.Loop {
+			g.Kills = 0
+			begin()
+			return
+		}
 		if g.Stage == stages-1 {
 			g.Won = true
 			g.Log = "Tron Cieni zdobyty!"

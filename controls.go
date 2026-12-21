@@ -129,6 +129,15 @@ func moveSelected() {
 	}
 }
 func click(id int) {
+	if tab == vaultTab && selected == multi {
+		if p := storage(id); p != nil {
+			prompt = 0
+			if *p > 0 && rank(*p) < bestRanks()[kind(*p)] {
+				marked[*p] = !marked[*p]
+			}
+			return
+		}
+	}
 	was := prompt
 	prompt = 0
 	switch {
@@ -220,6 +229,9 @@ func click(id int) {
 		} else {
 			page = (page + 1) % 4
 		}
+		if selected == multi {
+			return
+		}
 		selected = vault + page*bagSize
 		for j := 0; j < bagSize; j++ {
 			if g.Stash[selected-vault+j] != 0 {
@@ -245,6 +257,9 @@ func click(id int) {
 	}
 }
 func quick(id int) {
+	if selected == multi {
+		return
+	}
 	if p := storage(id); p == nil || *p == 0 {
 		return
 	}
