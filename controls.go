@@ -143,6 +143,8 @@ func click(id int) {
 	switch {
 	case id >= heroTab && id <= skillsTab:
 		choosePanel(id)
+	case id >= chestTab:
+		chestClick(id)
 	case id >= tidy:
 		manage(id, was)
 	case id >= 600:

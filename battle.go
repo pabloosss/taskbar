@@ -163,6 +163,7 @@ func battle() {
 		creature(mx, 180, 3, g.Frame, q, world(), variant())
 	}
 	skillBar(hx)
+	chestHUD()
 	key, msg, c := "play", "Pętla: wył.", grey
 	if g.Loop {
 		key, msg, c = "check", f("Pętla • %d", g.Cleared[g.Stage]), mint

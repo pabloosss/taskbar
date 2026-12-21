@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	version   = 7
+	version   = 8
 	stages    = 25
 	fights    = 5
 	approach  = 52
@@ -26,6 +26,9 @@ var places = [stages]string{
 }
 
 type Game struct {
+	Chests                                    [3][maxRank + 1]int
+	Dropped                                   int
+	FirstChest                                bool
 	Loop                                      bool
 	AutoSell                                  bool
 	Gems                                      int
@@ -103,6 +106,7 @@ func reward() {
 	g.XP += xp
 	slot := (g.Stage*fights + g.Kills + 3 + g.Cleared[g.Stage]*3) % slots
 	battleLoot(item(slot, rankAt(g.Stage)))
+	dropChest()
 	g.Defeat = 12
 }
 func advance() {

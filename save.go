@@ -29,6 +29,16 @@ func valid(p Game) bool {
 			return false
 		}
 	}
+	if p.Dropped < 0 || p.Dropped > 3 {
+		return false
+	}
+	for _, stack := range p.Chests {
+		for _, n := range stack {
+			if n < 0 {
+				return false
+			}
+		}
+	}
 	seen := map[int]bool{}
 	for i, r := range p.Equipped {
 		if r < 0 || r > maxRank || p.Forge[i] < 0 || p.Forge[i] > maxRank {
@@ -98,7 +108,7 @@ func load() {
 		return
 	}
 	root := filepath.Join(dir, "SzlakRycerza")
-	path = filepath.Join(root, "save-v7.json")
+	path = filepath.Join(root, "save-v8.json")
 	b, err := os.ReadFile(path)
 	var loaded Game
 	if err == nil && json.Unmarshal(b, &loaded) == nil && valid(loaded) {
@@ -114,7 +124,7 @@ func load() {
 			return
 		}
 	}
-	for _, v := range []int{6, 5, 4} {
+	for _, v := range []int{7, 6, 5, 4} {
 		if b, e := os.ReadFile(filepath.Join(root, f("save-v%d.json", v))); e == nil {
 			var old Game
 			if json.Unmarshal(b, &old) == nil && old.Version == v {

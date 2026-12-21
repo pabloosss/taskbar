@@ -81,6 +81,9 @@ func proc(w, m, a, b uintptr) uintptr {
 		for i := 0; i < g.Speed; i++ {
 			step()
 		}
+		if opening > 0 {
+			opening--
+		}
 		if noticeTicks > 0 {
 			noticeTicks--
 		}
@@ -105,7 +108,7 @@ func proc(w, m, a, b uintptr) uintptr {
 			call("ReleaseCapture")
 		}
 		if b&(1<<30) == 0 {
-			id := map[uintptr]int{27: closePanel, 32: pauseButton, 'E': heroTab, 'S': vaultTab, 'K': forgeTab, 'M': mapTab, 'T': speedButton, 'P': toggleLoop, 'B': shopTab, 'R': talentsTab, 'U': skillsTab, '1': 620, '2': 621, '3': 622}[a]
+			id := map[uintptr]int{27: closePanel, 32: pauseButton, 'E': heroTab, 'S': vaultTab, 'K': forgeTab, 'M': mapTab, 'T': speedButton, 'C': chestTab, 'P': toggleLoop, 'B': shopTab, 'R': talentsTab, 'U': skillsTab, '1': 620, '2': 621, '3': 622}[a]
 			if id != 0 {
 				dispatch(id, false)
 			}
